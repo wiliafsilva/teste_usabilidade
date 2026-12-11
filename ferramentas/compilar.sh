@@ -41,10 +41,14 @@ case "$1" in
      compila "$D/$N.tex" "$D"; figuras_png "$D"; python -I "$FERR/docx_aula3.py" "$D/$N.docx" "$D/figuras" ;;
   4) D="$RAIZ/Artigo/entrega/entrega-23-11-26"; N="Aula 4 · 23-11 · Escolher a solução e organizar os dados"
      compila "$D/$N.tex" "$D"; figuras_png "$D"; python -I "$FERR/docx_aula4.py" "$D/$N.docx" "$D/figuras" ;;
+  5) D="$RAIZ/Artigo/entrega/entrega-28-11-26"; N="Aula 5 · 28-11 · Escrever casos de teste"
+     mkdir -p "$D"; python -I "$FERR/gerar_aula5.py" "$D" "$N"; compila "$D/$N.tex" "$D" ;;
+  6) D="$RAIZ/Artigo/entrega/entrega-30-11-26"; N="Aula 6 · 30-11 · Executar os testes e apresentar"
+     mkdir -p "$D"; python -I "$FERR/gerar_aula6.py" "$D" "$N" "$FERR/resultado_testes.json"; compila "$D/$N.tex" "$D" ;;
   artigo) D="$RAIZ/Artigo/Artigo_entrega"; compila "$D/artigo-teste-usabilidade.tex" "$D" ;;
   kit) D="$RAIZ/Artigo/teste-usabilidade"; N="Kit do teste de usabilidade"
      compila "$D/$N.tex" "$D"; python -I "$FERR/docx_kit.py" "$D/$N.docx"
      X="$D/Planilha do teste de usabilidade.xlsx"   # nunca sobrescrever: pode ter dados digitados
      if [ -e "$X" ]; then echo "planilha mantida (já existe): $X"; else python -I "$FERR/planilha_teste.py" "$X"; fi ;;
-  *) echo "Uso: $0 {1|2|3|4|artigo|kit}"; exit 1 ;;
+  *) echo "Uso: $0 {1|2|3|4|5|6|artigo|kit}"; exit 1 ;;
 esac

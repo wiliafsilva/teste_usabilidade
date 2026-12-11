@@ -107,15 +107,38 @@
 \vspace{12pt}
 
 \begin{resumo}
-\pendente{escrever ao final, em um único parágrafo, com objetivo,
-método, principais resultados e conclusão.}
+Este artigo apresenta um estudo de caso sobre como testar se um
+sistema é fácil de usar, aplicado à versão 1.0 de um sistema web de
+reserva de laboratórios de uma faculdade. Cinco participantes fizeram
+cinco tarefas em um teste remoto e sem moderação, no qual foram
+registrados o sucesso, o tempo e os erros de cada tarefa; ao final,
+eles responderam ao questionário SUS. Os participantes concluíram 64\%
+das tarefas, e nenhum conseguiu fazer a reserva de sábado de acordo com
+as regras, mas a nota SUS média foi de 90,5. Foram encontrados oito
+problemas de usabilidade, classificados pelas heurísticas de Nielsen e
+pelo impacto na tarefa, quatro deles de impacto alto, e propostas
+melhorias para a versão 2.0. O estudo conclui que o questionário de
+satisfação, sozinho, não basta: como o sistema não avisava os erros, os
+participantes avaliaram bem tarefas em que falharam.
 \end{resumo}
 \noindent\textbf{Palavras-chave:} usabilidade, teste com usuários, System Usability Scale, avaliação heurística.
 
 \vspace{6pt}
 
 \begin{abstract}
-\pendente{versão em inglês do resumo.}
+This paper presents a case study on how to test whether a system is
+easy to use, applied to version 1.0 of a web system for booking
+computer laboratories at a college. Five participants performed five
+tasks in a remote, unmoderated test that recorded the success, time
+and errors of each task; at the end, they answered the SUS
+questionnaire. Participants completed 64\% of the tasks, and none
+managed to make the Saturday booking according to the rules, yet the
+mean SUS score was 90.5. Eight usability problems were found,
+classified by Nielsen's heuristics and by their impact on the task,
+four of them of high impact, and improvements were proposed for
+version 2.0. The study concludes that a satisfaction questionnaire
+alone is not enough: since the system did not warn about errors,
+participants rated well the tasks in which they had failed.
 \end{abstract}
 \noindent\textbf{Keywords:} usability, user testing, System Usability Scale, heuristic evaluation.
 
@@ -162,11 +185,6 @@ testada por cinco colegas de curso. Os objetivos específicos são:
 (iii) aplicar o questionário SUS; e
 (iv) classificar os problemas encontrados e propor melhorias para a
 versão 2.0.
-
-O restante do texto está organizado da seguinte forma: a Seção 2
-apresenta a fundamentação teórica sobre usabilidade e testes com
-usuários; a Seção 3 descreve o desenvolvimento do estudo e analisa os
-resultados; e a Seção 4 traz as considerações finais.
 
 % =====================================================================
 % 2. FUNDAMENTAÇÃO TEÓRICA (Aula 4 · 23/11)
@@ -277,35 +295,257 @@ lista de melhorias para a versão 2.0.
 \section{Desenvolvimento}
 
 \subsection{O sistema avaliado}
-\pendente{contexto do Caso 15, regras principais e telas da versão 1.0
-(pode usar a figura da arquitetura em 3 camadas da Aula 3).}
+
+O objeto do estudo é a versão 1.0 de um sistema de reserva de
+laboratórios de informática de uma faculdade. O sistema funciona no
+navegador, em uma única página, e é usado pelo professor para reservar
+um dos quatro laboratórios (Lab 101, Lab 102, Lab 201 e Lab 202). A
+página reúne o formulário de nova reserva, com os campos de professor,
+disciplina, laboratório, data, horário de início, duração em horas e
+quantidade de alunos; a tabela com todas as reservas, que tem um campo
+de busca e botões para cancelar ou excluir cada uma; e um painel com a
+ocupação dos laboratórios no dia seguinte.
+
+O sistema deve respeitar regras de negócio definidas para o caso, entre
+elas: cada reserva dura de 1 a 4 horas; cada laboratório recebe até 40
+alunos, exceto o Lab 202, que tem 30 lugares; aos sábados, as reservas
+vão só até 12h; e duas reservas ativas do mesmo laboratório não podem
+ocupar o mesmo horário. Essas regras são importantes para o teste
+porque o professor precisa conhecê-las para reservar corretamente.
 
 \subsection{Planejamento do teste}
-\pendente{perfil dos 5 participantes, local e equipamento, tarefas,
-roteiro, termo de consentimento e métricas coletadas.}
+
+O teste foi feito de forma remota e sem moderação, entre 9 e 10 de
+novembro de 2026. Para isso, foi desenvolvida uma página web que
+mostra o sistema avaliado e, ao lado dele, o roteiro do teste. Na tela
+inicial, o participante lia o termo de consentimento, que explicava o
+objetivo, a participação voluntária e o uso dos dados somente neste
+trabalho, e informava o nome, o aparelho usado e se já tinha reservado
+um laboratório antes. Em seguida, fazia cinco tarefas, uma de cada vez,
+com o texto da tarefa fixo no topo da tela. O sistema era reiniciado a
+cada sessão, para que todos começassem com as mesmas reservas.
+
+Para montar e aplicar o teste, foram usadas as seguintes ferramentas.
+A página web foi programada na linguagem Python, com a biblioteca
+Streamlit, e publicada no Streamlit Community Cloud, serviço gratuito
+que gerou o link enviado aos participantes; assim, eles usaram apenas o
+navegador do próprio celular ou computador, sem instalar nenhum
+programa. Ao final de cada sessão, as respostas eram gravadas
+automaticamente em uma planilha do Google Sheets, por meio da biblioteca
+gspread. Esses dados foram depois exportados, com os nomes trocados
+pelos códigos P1 a P5, para uma planilha eletrônica no formato do
+Microsoft Excel, cujas fórmulas calcularam a taxa de sucesso, o tempo
+médio e a nota SUS de cada participante.
+
+As tarefas, apresentadas na Tabela~\ref{tab:tarefas}, simulam o uso
+real do sistema por um professor e foram executadas por colegas de
+curso que assumiram esse papel. A tarefa 3 foi planejada para testar
+se o sistema comunica as suas regras: o pedido (sábado, das 10h às 13h,
+35 alunos) não pode ser atendido como foi feito, porque o sábado vai só
+até 12h. Para cada tarefa, a página registrava automaticamente o tempo,
+do início até o participante clicar em ``Terminei'' ou ``Não
+consegui''; a quantidade de mensagens de erro exibidas pelo formulário;
+e as reservas existentes ao final. O tempo limite era de 5 minutos por
+tarefa. Depois de cada tarefa, o participante marcava, em uma lista,
+as dificuldades que teve e podia deixar um comentário. Ao final,
+respondia ao questionário SUS (BROOKE, 1996).
+
+\begin{table}[htb]
+\centering
+\caption{Tarefas do teste e critério de sucesso}
+\label{tab:tarefas}
+\begin{singlespace}\small
+\begin{tabularx}{\textwidth}{@{}l X X@{}}
+\hline
+\textbf{Nº} & \textbf{Tarefa} & \textbf{Critério de sucesso} \\
+\hline
+T1 & Reservar o Lab 201 na quinta-feira, das 10h às 12h, para 30 alunos & Reserva criada com esses dados \\
+T2 & Descobrir a primeira reserva do Lab 101 (dia, horário e professor) & Resposta com a reserva do Prof. Danilo, das 8h às 12h \\
+T3 & Reservar um laboratório no sábado, das 10h às 13h, para 35 alunos & Reservar até 12h, em laboratório com lugar para 35 alunos, ou explicar por que não foi possível \\
+T4 & Cancelar a reserva feita na tarefa 1 & Reserva com a situação ``Cancelada'' \\
+T5 & Encontrar, usando a busca, a aula de Banco de Dados do Prof. Sérgio Santana & Resposta com o Lab 101 e o horário das 19h \\
+\hline
+\end{tabularx}
+\end{singlespace}
+\end{table}
+
+Participaram cinco colegas do curso de Ciência da Computação, no papel
+de professores, identificados de P1 a P5: quatro usaram o celular e
+um, o computador; dois já tinham reservado um laboratório antes. Esse número segue a recomendação de Nielsen e Landauer (1993).
+
+O resultado de cada tarefa foi calculado automaticamente a partir do
+critério da Tabela~\ref{tab:tarefas}. Em três situações, esse
+resultado foi ajustado. Na tarefa 1, dois participantes
+reservaram a quinta-feira da semana seguinte; como o texto da tarefa
+dizia ``próxima quinta-feira'', o que admite as duas datas, e os demais
+dados estavam corretos, as reservas foram contadas como sucesso. Também
+foi contado como sucesso o caso de um participante que digitou 28 alunos
+em vez de 30, por se tratar de um erro de digitação. Na tarefa 2, uma
+resposta com o dia e o professor corretos, mas com o horário de término
+errado, foi considerada sucesso com erro.
 
 \subsection{Resultados}
-\pendente{tabela com sucesso e tempo por tarefa; nota SUS de cada
-participante e média; lista de problemas encontrados.}
+
+A Tabela~\ref{tab:resultados} resume a taxa de sucesso, o tempo médio e
+a quantidade de erros de cada tarefa. No total, os participantes
+concluíram 16 das 25 tarefas (64\%). As tarefas 1, 2 e 5 tiveram as
+maiores taxas de sucesso, mas a tarefa 2 foi a mais demorada, com média
+de 143 segundos. Nenhum participante concluiu a tarefa 3: os cinco
+reservaram o sábado das 10h às 13h, e o sistema aceitou as reservas
+sem nenhum aviso. Na tarefa 4, dois participantes falharam: um excluiu
+a reserva em vez de cancelá-la, e o outro não encontrou como fazer o
+cancelamento.
+
+\begin{table}[htb]
+\centering
+\caption{Resultados por tarefa (5 participantes)}
+\label{tab:resultados}
+\begin{singlespace}\small
+\begin{tabular}{@{}lccc@{}}
+\hline
+\textbf{Tarefa} & \textbf{Sucesso} & \textbf{Tempo médio (s)} & \textbf{Erros do formulário} \\
+\hline
+T1 · Reservar o Lab 201 & 5/5 (100\%) & 84 & 1 \\
+T2 · Achar a primeira reserva & 4/5 (80\%) & 143 & 1 \\
+T3 · Reservar no sábado & 0/5 (0\%) & 95 & 4 \\
+T4 · Cancelar a reserva & 3/5 (60\%) & 26 & 0 \\
+T5 · Buscar a aula & 4/5 (80\%) & 78 & 0 \\
+\hline
+\textbf{Total} & \textbf{16/25 (64\%)} & -- & \textbf{6} \\
+\hline
+\end{tabular}
+\end{singlespace}
+\end{table}
+
+As notas do questionário SUS foram 80 (P1), 97,5 (P2), 80 (P3), 95
+(P4) e 100 (P5), com média de 90,5. Todas ficaram acima de 70, na
+faixa aceitável proposta por Bangor, Kortum e Miller (2008). Nas
+respostas dadas após cada tarefa, a opção ``Não tive dificuldade'' foi
+marcada em 22 das 25 tarefas, inclusive nas cinco tentativas da tarefa
+3, em que todos falharam.
 
 \subsection{Análise e propostas para a versão 2.0}
-\pendente{classificação dos problemas por heurística e por impacto
-(alto, médio ou baixo) e a melhoria proposta para cada um.}
+
+A partir das tarefas que falharam, das reservas registradas e dos
+comentários dos participantes, foram identificados oito problemas de
+usabilidade. A Tabela~\ref{tab:problemas} apresenta cada problema com a
+heurística de Nielsen e Molich (1990) a que ele se relaciona e o seu
+impacto na tarefa, classificado pelo caso mais grave observado.
+
+\begin{table}[htb]
+\centering
+\caption{Problemas encontrados, heurística e impacto}
+\label{tab:problemas}
+\begin{singlespace}\small
+\begin{tabularx}{\textwidth}{@{}l c X c l l@{}}
+\hline
+\textbf{Nº} & \textbf{Tarefa} & \textbf{Problema} & \textbf{Part.} & \textbf{Heurística} & \textbf{Impacto} \\
+\hline
+U01 & 3 & O sistema aceitou reserva no sábado até 13h, sem aviso & 5 & Prevenir erros & Alto \\
+U02 & 4 & Cancelar é difícil de achar e é confundido com excluir & 2 & Saídas claramente marcadas & Alto \\
+U03 & 4 & Nenhuma mensagem confirma o cancelamento & 1 & Fornecer \emph{feedback} & Baixo \\
+U04 & 2 & É difícil localizar uma reserva na tabela & 2 & Diálogo simples e natural & Alto \\
+U05 & 5 & A busca não encontra a aula e não diz em que campos procura & 2 & Fornecer \emph{feedback} & Alto \\
+U06 & 1 e 3 & Professor, disciplina e alunos são digitados à mão & 3 & Minimizar a carga de memória & Baixo \\
+U07 & 1 & O formulário pede a duração, e não a hora de término & 1 & Falar a língua do usuário & Baixo \\
+U08 & Todas & Botões e letras pequenos no celular & 1 & Diálogo simples e natural & Baixo \\
+\hline
+\end{tabularx}
+\end{singlespace}
+\end{table}
+
+O resultado mais importante é a diferença entre o desempenho e a
+percepção dos participantes. A nota SUS média de 90,5 indica um sistema
+bem avaliado, mas apenas 64\% das tarefas foram concluídas, e a tarefa
+3 falhou para todos sem que ninguém percebesse. Isso acontece porque o
+SUS mede a percepção de quem usa o sistema (BROOKE, 1996): como o
+sistema aceitou a reserva inválida sem nenhum aviso, os participantes
+saíram da tarefa achando que tinham conseguido. Esse caso mostra que o
+questionário, sozinho, não basta para avaliar a usabilidade; ele
+precisa ser combinado com a observação do que o usuário de fato faz.
+
+Os problemas de impacto alto devem ser corrigidos primeiro. Para o U01,
+propõe-se que, aos sábados, o campo de horário só permita escolher um
+término até 12h e que a regra apareça junto do campo, em vez de o
+sistema aceitar a reserva. Para o U02, a versão 2.0 deve ter um botão
+``Cancelar reserva'' visível em cada linha, separado de ``Excluir'', e
+a exclusão deve pedir confirmação. Para o U04, a tabela deve ter
+filtros por laboratório e por dia e aparecer antes do formulário,
+já que a consulta foi a tarefa mais demorada. Para o U05, a busca deve
+procurar em todos os campos, informar isso no próprio campo
+(``Buscar por professor, disciplina ou laboratório'') e mostrar uma
+mensagem quando não encontrar nada. Esse problema confirma, do ponto de
+vista do usuário, um defeito já registrado no projeto: a busca não
+considera a disciplina.
+
+Os problemas de impacto baixo também têm propostas simples. Para o
+U03, o sistema deve mostrar a mensagem ``Reserva cancelada'', com a
+opção de desfazer. Para o U06, os campos de professor e disciplina
+podem virar listas de seleção, e a quantidade de alunos pode ser
+escolhida por faixa, com a capacidade aparecendo ao lado do nome de cada
+laboratório. Isso evita erros de digitação, como os 28 alunos
+digitados no lugar de 30, e nomes fora do padrão, como ``Profa. Ana
+Souza'', ``Ana Souza'' e ``ana'', registrados para a mesma professora.
+Para o U07, o formulário deve mostrar a hora de término calculada a
+partir da duração. Para o U08, os botões devem ser maiores e, no
+celular, a tabela pode ser substituída por uma lista de cartões.
+
+Por fim, a distribuição dos problemas está de acordo com o modelo de
+Nielsen e Landauer (1993): apenas um problema (U01) apareceu para todos
+os participantes, enquanto três (U03, U07 e U08) foram revelados por
+um único participante. Isso reforça que cada pessoa encontra só uma
+parte dos problemas: um teste com apenas um participante teria deixado
+de fora boa parte da lista.
 
 % =====================================================================
 % 4. CONSIDERAÇÕES FINAIS (Aula 6 · 30/11)
 % =====================================================================
 \section{Considerações Finais}
-\pendente{resposta à pergunta do artigo, principais achados,
-limitações (participantes eram colegas no papel de professores) e
-trabalhos futuros.}
+
+Este artigo partiu da pergunta \emph{como testar se um aplicativo é
+fácil de usar?} O estudo de caso mostra que a resposta está na
+combinação de métodos: tarefas realistas, que medem se o usuário
+consegue concluir o que precisa e em quanto tempo; um questionário de
+satisfação, como o SUS; e a classificação dos problemas por heurísticas
+e por impacto, que transforma as observações em uma lista de correções.
+Com cinco participantes, o teste revelou oito problemas no sistema de
+reserva de laboratórios, quatro deles de impacto alto.
+
+O principal achado é que a percepção do usuário e o seu desempenho
+podem divergir. O sistema recebeu nota SUS média de 90,5, na faixa
+aceitável, mas apenas 64\% das tarefas foram concluídas, e nenhum
+participante conseguiu fazer a reserva de sábado de acordo com as
+regras. Como o sistema não avisou o erro, os participantes não
+perceberam que tinham falhado. Assim, um teste baseado apenas no
+questionário teria concluído que o sistema era fácil de usar, quando,
+na verdade, ele deixava o usuário errar sem perceber.
+
+O estudo tem limitações. O teste foi remoto e sem moderação; por isso,
+não foi possível observar os participantes nem pedir que pensassem em
+voz alta, e as causas das dificuldades vieram apenas dos registros e
+dos comentários escritos. Os participantes eram colegas de curso no
+papel de professores, e não os professores que usariam o sistema. A
+lista de dificuldades oferecida após cada tarefa pode ter induzido
+algumas respostas. Além disso, a expressão ``próxima quinta-feira'', na
+tarefa 1, admitia duas datas, o que exigiu ajustar o resultado de dois
+participantes.
+
+Como trabalho futuro, propõe-se implementar na versão 2.0 as melhorias
+apresentadas, começando pelas de impacto alto, e repetir o teste com
+professores da faculdade. Seguindo a recomendação de Nielsen e
+Landauer (1993) de fazer rodadas curtas de teste após cada correção,
+a nova rodada permitirá verificar se os problemas foram resolvidos e
+comparar a taxa de sucesso e a nota SUS das duas versões.
 
 % =====================================================================
 % DECLARAÇÃO DE USO DE IA (obrigatória no modelo SBC)
 % =====================================================================
 \section*{Declaração de Uso de Inteligência Artificial}
-\pendente{informar a ferramenta de IA usada, em quais etapas do
-trabalho e com qual finalidade.}
+Neste trabalho, foi usado o assistente de inteligência artificial Claude, da Anthropic, por meio da ferramenta Claude Code, como apoio em tarefas técnicas e na revisão do texto. A definição do tema, do caso estudado, dos objetivos e do método da pesquisa, a condução do teste com os participantes, a revisão dos resultados das tarefas e a classificação dos problemas de usabilidade foram feitas sem o uso de IA.
+
+A partir de orientações previamente definidas, a IA foi usada para ajudar na organização do cronograma das etapas, na programação da página web usada no teste remoto e na montagem da planilha de cálculo dos resultados. Também foi usada no cálculo das métricas a partir dos dados coletados, na conferência da formatação das referências bibliográficas e na correção de gramática e concordância do texto.
+
+Todo o conteúdo produzido com apoio da IA foi conferido, e a responsabilidade pelas análises, conclusões e informações apresentadas neste artigo é integralmente do autor. 
 
 % =====================================================================
 % REFERÊNCIAS (ABNT, ordem alfabética)

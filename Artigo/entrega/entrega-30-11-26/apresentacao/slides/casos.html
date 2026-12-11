@@ -1,0 +1,17 @@
+<section id="casos" data-transition="fade" style="background:#F5F4EF;color:#1E2A3A;font-family:'Inter', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:36px;font-weight:600;color:#2A63C9;text-transform:uppercase;letter-spacing:2px">Etapa 4 · Casos de teste</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.1">10 casos, com os valores limite da regra</h2>
+</div>
+<table style="font-size:36px;color:#1E2A3A">
+<tr style="background:#E4E8EF"><th style="width:34%">Regra</th><th style="width:26%">Valor</th><th style="width:20%">Esperado</th><th style="width:20%">Obtido</th></tr>
+<tr><td>Duração (RN03)</td><td>0 e 5 h</td><td>Recusar</td><td>Passou</td></tr>
+<tr><td>Duração (RN03)</td><td>1 e 4 h</td><td>Aceitar</td><td>Passou</td></tr>
+<tr><td>Alunos (RN05)</td><td>40</td><td>Aceitar</td><td>Passou</td></tr>
+<tr style="background:#FBE3D3"><td>Alunos (RN05)</td><td>41</td><td>Recusar</td><td><b>Falhou</b></td></tr>
+<tr style="background:#FBE3D3"><td>Lab 202 (RN06)</td><td>31 alunos</td><td>Recusar</td><td><b>Falhou</b></td></tr>
+<tr style="background:#FBE3D3"><td>Sábado (RN13)</td><td>Até 13:00</td><td>Recusar</td><td><b>Falhou</b></td></tr>
+</table>
+<p style="font-size:36px;color:#4A5568">5 casos devem dar certo e 5 devem dar erro.</p>
+<aside>Etapa 4. Escrevi 10 casos de teste a partir das histórias, cada um com passos, dados e resultado esperado; metade deve dar certo e metade deve dar erro. A regra do caso é de 1 a 4 horas e até 40 alunos, então testei os quatro valores limite da duração, 0, 1, 4 e 5 horas, que funcionaram, e 40 e 41 alunos: o sistema aceitou 41. Também testei o limite do Lab 202 e o horário de sábado, que falharam. Os outros dois casos, cancelar e buscar pela disciplina, também falharam.</aside>
+</section>

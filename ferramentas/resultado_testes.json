@@ -1,0 +1,269 @@
+{
+ "hoje": "2026-11-11",
+ "base": {
+  "professor": "Profa. Ana Souza",
+  "disciplina": "Estrutura de Dados",
+  "lab": "Lab 201",
+  "data": "2026-11-18",
+  "inicio": "10:00",
+  "duracao": "2",
+  "alunos": "30"
+ },
+ "casos": [
+  {
+   "id": "CT01",
+   "rn": "RN03",
+   "historia": "H02",
+   "titulo": "Reservar com duração de 1 hora (limite inferior)",
+   "dados": "duracao: 1",
+   "esperado": "Reserva registrada",
+   "passou": true,
+   "obtido": "Reserva registrada. Nenhuma mensagem de erro."
+  },
+  {
+   "id": "CT02",
+   "rn": "RN03",
+   "historia": "H02",
+   "titulo": "Reservar com duração de 4 horas (limite superior)",
+   "dados": "duracao: 4",
+   "esperado": "Reserva registrada",
+   "passou": true,
+   "obtido": "Reserva registrada. Nenhuma mensagem de erro."
+  },
+  {
+   "id": "CT03",
+   "rn": "RN03",
+   "historia": "H02",
+   "titulo": "Reservar com duração de 0 hora (abaixo do limite)",
+   "dados": "duracao: 0",
+   "esperado": "Recusar com mensagem de erro",
+   "passou": true,
+   "obtido": "Reserva recusada. Mensagem: \"A reserva dura de 1 a 4 horas.\""
+  },
+  {
+   "id": "CT04",
+   "rn": "RN03",
+   "historia": "H02",
+   "titulo": "Reservar com duração de 5 horas (acima do limite)",
+   "dados": "duracao: 5",
+   "esperado": "Recusar com mensagem de erro",
+   "passou": true,
+   "obtido": "Reserva recusada. Mensagem: \"A reserva dura de 1 a 4 horas.\""
+  },
+  {
+   "id": "CT05",
+   "rn": "RN05",
+   "historia": "H02",
+   "titulo": "Reservar para 40 alunos (limite máximo)",
+   "dados": "alunos: 40",
+   "esperado": "Reserva registrada",
+   "passou": true,
+   "obtido": "Reserva registrada. Nenhuma mensagem de erro."
+  },
+  {
+   "id": "CT06",
+   "rn": "RN05",
+   "historia": "H02",
+   "titulo": "Reservar para 41 alunos (acima do limite)",
+   "dados": "alunos: 41",
+   "esperado": "Recusar com mensagem de erro",
+   "passou": false,
+   "obtido": "Reserva registrada. Nenhuma mensagem de erro."
+  },
+  {
+   "id": "CT07",
+   "rn": "RN06",
+   "historia": "H02",
+   "titulo": "Reservar o Lab 202 para 31 alunos (acima da capacidade)",
+   "dados": "lab: Lab 202; alunos: 31",
+   "esperado": "Recusar com mensagem de erro",
+   "passou": false,
+   "obtido": "Reserva registrada. Nenhuma mensagem de erro."
+  },
+  {
+   "id": "CT08",
+   "rn": "RN13",
+   "historia": "H02",
+   "titulo": "Reservar no sábado das 10:00 às 13:00",
+   "dados": "data: 14/11/2026; inicio: 10:00; duracao: 3",
+   "esperado": "Recusar com mensagem de erro",
+   "passou": false,
+   "obtido": "Reserva registrada. Nenhuma mensagem de erro."
+  },
+  {
+   "id": "CT09",
+   "rn": "RN08",
+   "historia": "H03",
+   "titulo": "Cancelar uma reserva e reservar de novo o mesmo horário",
+   "dados": "acao: Cancelar a reserva do Prof. Danilo (Lab 101, 08:00) e registrar outra no mesmo laboratório, data e horário",
+   "esperado": "A segunda reserva é registrada",
+   "passou": false,
+   "obtido": "Reserva recusada. Mensagem: \"O Lab 101 já está reservado nesse horário.\""
+  },
+  {
+   "id": "CT10",
+   "rn": "RN15",
+   "historia": "H05",
+   "titulo": "Buscar uma reserva pelo nome da disciplina",
+   "dados": "busca: Algoritmos",
+   "esperado": "A lista mostra a reserva de Algoritmos do Prof. Danilo",
+   "passou": false,
+   "obtido": "A lista ficou vazia: \"Nada encontrado para essa busca.\""
+  }
+ ],
+ "complementares": [
+  {
+   "id": "TC11",
+   "rn": "RN01",
+   "titulo": "Reservar sem informar o professor",
+   "dados": "professor: ",
+   "esperado": "Recusar com mensagem de erro",
+   "passou": true,
+   "obtido": "Reserva recusada. Mensagem: \"Preencha o campo Professor.\""
+  },
+  {
+   "id": "TC12",
+   "rn": "RN02",
+   "titulo": "Reservar com nome de professor de 2 letras",
+   "dados": "professor: Jo",
+   "esperado": "Recusar com mensagem de erro",
+   "passou": true,
+   "obtido": "Reserva recusada. Mensagem: \"O nome do professor deve ter de 3 a 60 letras.\""
+  },
+  {
+   "id": "TC13",
+   "rn": "RN03",
+   "titulo": "Reservar com duração de 1,5 hora (não inteira)",
+   "dados": "duracao: 1.5",
+   "esperado": "Recusar com mensagem de erro",
+   "passou": false,
+   "obtido": "Reserva registrada. Nenhuma mensagem de erro."
+  },
+  {
+   "id": "TC14",
+   "rn": "RN04",
+   "titulo": "Reservar das 20:00 às 23:00",
+   "dados": "inicio: 20:00; duracao: 3",
+   "esperado": "Recusar com mensagem de erro",
+   "passou": false,
+   "obtido": "Reserva registrada. Nenhuma mensagem de erro."
+  },
+  {
+   "id": "TC15",
+   "rn": "RN04",
+   "titulo": "Reservar das 19:00 às 22:00 (limite)",
+   "dados": "inicio: 19:00; duracao: 3",
+   "esperado": "Reserva registrada",
+   "passou": true,
+   "obtido": "Reserva registrada. Nenhuma mensagem de erro."
+  },
+  {
+   "id": "TC16",
+   "rn": "RN07",
+   "titulo": "Reservar o Lab 101 das 09:00 às 10:00 no dia da reserva do Prof. Danilo (08:00 às 12:00)",
+   "dados": "lab: Lab 101; inicio: 09:00; duracao: 1",
+   "esperado": "Recusar com mensagem de erro",
+   "passou": false,
+   "obtido": "Reserva registrada, com horário sobreposto."
+  },
+  {
+   "id": "TC17",
+   "rn": "RN09",
+   "titulo": "O Prof. Danilo reservar o Lab 102 das 09:00 às 10:00 no mesmo dia em que já está no Lab 101 das 08:00 às 12:00",
+   "dados": "professor: Prof. Danilo Rezende; lab: Lab 102; inicio: 09:00; duracao: 1",
+   "esperado": "Recusar com mensagem de erro",
+   "passou": false,
+   "obtido": "Reserva registrada: o professor ficou em dois laboratórios ao mesmo tempo."
+  },
+  {
+   "id": "TC18",
+   "rn": "RN10",
+   "titulo": "Reservar para hoje",
+   "dados": "data: 11/11/2026",
+   "esperado": "Recusar com mensagem de erro",
+   "passou": false,
+   "obtido": "Reserva registrada. Nenhuma mensagem de erro."
+  },
+  {
+   "id": "TC19",
+   "rn": "RN11",
+   "titulo": "Reservar para daqui a 31 dias",
+   "dados": "data: 12/12/2026",
+   "esperado": "Recusar com mensagem de erro",
+   "passou": false,
+   "obtido": "Reserva registrada. Nenhuma mensagem de erro."
+  },
+  {
+   "id": "TC20",
+   "rn": "RN11",
+   "titulo": "Reservar para daqui a 30 dias (limite)",
+   "dados": "data: 11/12/2026",
+   "esperado": "Reserva registrada",
+   "passou": true,
+   "obtido": "Reserva registrada. Nenhuma mensagem de erro."
+  },
+  {
+   "id": "TC21",
+   "rn": "RN12",
+   "titulo": "Reservar em um domingo",
+   "dados": "data: 15/11/2026",
+   "esperado": "Recusar com mensagem de erro",
+   "passou": false,
+   "obtido": "Reserva registrada. Nenhuma mensagem de erro."
+  },
+  {
+   "id": "TC22",
+   "rn": "RN13",
+   "titulo": "Reservar no sábado das 09:00 às 12:00 (limite)",
+   "dados": "data: 14/11/2026; inicio: 09:00; duracao: 3",
+   "esperado": "Reserva registrada",
+   "passou": true,
+   "obtido": "Reserva registrada. Nenhuma mensagem de erro."
+  },
+  {
+   "id": "TC23",
+   "rn": "RN14",
+   "titulo": "Conferir a ordem das reservas de um mesmo dia",
+   "dados": "",
+   "esperado": "Reservas do mesmo dia em ordem de horário de início",
+   "passou": false,
+   "obtido": "Ordem exibida no dia 12/11/2026: 19:00, 08:00, 14:00."
+  },
+  {
+   "id": "TC24",
+   "rn": "RN15",
+   "titulo": "Buscar pelo professor em minúsculas",
+   "dados": "busca: danilo",
+   "esperado": "A lista mostra a reserva do Prof. Danilo",
+   "passou": true,
+   "obtido": "A lista mostra a reserva do Prof. Danilo."
+  },
+  {
+   "id": "TC25",
+   "rn": "RN16",
+   "titulo": "Conferir o painel Ocupação de amanhã com uma reserva cancelada",
+   "dados": "",
+   "esperado": "Lab 201 com 0 h (a única reserva dele amanhã está cancelada)",
+   "passou": false,
+   "obtido": "O painel mostra \"Lab 201: 2 h\"."
+  },
+  {
+   "id": "TC26",
+   "rn": "RN17",
+   "titulo": "Conferir o contador de registros com uma reserva cancelada",
+   "dados": "",
+   "esperado": "Contador (3): 4 reservas, 1 cancelada",
+   "passou": false,
+   "obtido": "O contador mostra (4) com 4 reservas, sendo 1 cancelada."
+  },
+  {
+   "id": "TC27",
+   "rn": "RN18",
+   "titulo": "Excluir uma reserva",
+   "dados": "",
+   "esperado": "O sistema pede confirmação antes de excluir",
+   "passou": true,
+   "obtido": "O botão mudou para \"Confirmar exclusão\" e nada foi excluído."
+  }
+ ]
+}

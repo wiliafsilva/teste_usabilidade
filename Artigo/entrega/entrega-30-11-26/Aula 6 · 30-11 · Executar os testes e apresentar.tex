@@ -1,0 +1,147 @@
+% =====================================================================
+% PROJETO DE ENGENHARIA DE SOFTWARE — AULA 6 (30/11)
+% Executar os testes e apresentar
+% Caso 15 · Reserva de laboratórios da faculdade
+% Arquivo gerado por ferramentas/gerar_aula6.py a partir do resultado da
+% execução (ferramentas/resultado_testes.json).
+% =====================================================================
+
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{times}
+\usepackage[a4paper,top=3cm,left=3cm,right=3cm,bottom=2.5cm]{geometry}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{titlesec}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.3}
+
+\titleformat{\section}{\fontsize{13}{15}\bfseries}{\thesection.}{1em}{}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+\pagestyle{plain}
+
+\begin{center}
+  {\small\bfseries PROJETO DE ENGENHARIA DE SOFTWARE}\\[4pt]
+  {\fontsize{16}{20}\selectfont\bfseries Aula 6 · 30/11 · Executar os testes e apresentar}\\[6pt]
+  {\large Caso 15 · Reserva de laboratórios da faculdade}
+\end{center}
+
+\vspace{6pt}
+
+\begin{xltabular}{\linewidth}{|l|Y|}
+  \hline
+  \textbf{Professor} & Sérgio Santana \\ \hline
+  \textbf{Disciplina} & Laboratório de Engenharia de Software \\ \hline
+  \textbf{Integrante} & Wilia Francisco da Silva \\ \hline
+  \textbf{Regra para testar} & Reservas de 1 a 4 horas, para até 40 alunos \\ \hline
+\end{xltabular}
+
+% ---------------------------------------------------------------------
+\section{Execução dos testes}
+
+Foram executados os 10 casos de teste da Aula 5 (CT01 a CT10) e mais 17 testes complementares (TC11 a TC27), escritos do mesmo modo para cobrir as demais regras de negócio da tela, de RN01 a RN18. Os testes foram executados em 11/11/2026 no sistema do Caso 15 (Laboratório de Sistemas, versão 1.0). Antes de cada teste, os dados de exemplo foram restaurados. A execução foi feita por um script que preenche o formulário e clica nos botões do próprio sistema, como um usuário faria, e registra o que aparece na tela.
+
+\textbf{Dados padrão das reservas:} Professor: Profa. Ana Souza; Disciplina: Estrutura de Dados; Laboratório: Lab 201; Data: um dia de segunda a sexta daqui a 7 dias; Início: 10:00; Duração: 2; Alunos: 30. Os passos de cada teste estão na planilha.
+
+Dos 27 testes, 12 passaram e 15 falharam. Entre os 10 casos de teste da Aula 5, 5 passaram: os quatro valores limite da duração (0, 1, 4 e 5 horas) e o limite de 40 alunos funcionaram, mas o sistema aceitou 41 alunos. Cada teste que falhou revelou um defeito diferente, num total de 15 defeitos, um em cada uma de 15 regras de negócio. Funcionaram corretamente as regras RN01, RN02 e RN18.
+
+{\footnotesize
+\begin{xltabular}{\linewidth}{|l|l|>{\raggedright\arraybackslash}p{3.0cm}|Y|Y|l|}
+  \hline
+  \textbf{Nº} & \textbf{RN} & \textbf{Teste} & \textbf{Resultado esperado} & \textbf{Resultado obtido} & \textbf{Situação} \\ \hline
+  \endhead
+  CT01 & RN03 & Reservar com duração de 1 hora & A reserva é registrada e aparece na lista. & Reserva registrada. Nenhuma mensagem de erro. & Passou \\ \hline
+  CT02 & RN03 & Reservar com duração de 4 horas & A reserva é registrada e aparece na lista. & Reserva registrada. Nenhuma mensagem de erro. & Passou \\ \hline
+  CT03 & RN03 & Reservar com duração de 0 hora & A reserva é recusada e aparece uma mensagem de erro. & Reserva recusada. Mensagem: "A reserva dura de 1 a 4 horas." & Passou \\ \hline
+  CT04 & RN03 & Reservar com duração de 5 horas & A reserva é recusada e aparece uma mensagem de erro. & Reserva recusada. Mensagem: "A reserva dura de 1 a 4 horas." & Passou \\ \hline
+  CT05 & RN05 & Reservar para 40 alunos & A reserva é registrada e aparece na lista. & Reserva registrada. Nenhuma mensagem de erro. & Passou \\ \hline
+  CT06 & RN05 & Reservar para 41 alunos & A reserva é recusada e aparece uma mensagem de erro. & Reserva registrada. Nenhuma mensagem de erro. & \textbf{Falhou} \\ \hline
+  CT07 & RN06 & Reservar o Lab 202 para 31 alunos & A reserva é recusada e aparece uma mensagem de erro. & Reserva registrada. Nenhuma mensagem de erro. & \textbf{Falhou} \\ \hline
+  CT08 & RN13 & Reservar no sábado das 10:00 às 13:00 & A reserva é recusada e aparece uma mensagem de erro. & Reserva registrada. Nenhuma mensagem de erro. & \textbf{Falhou} \\ \hline
+  CT09 & RN08 & Cancelar uma reserva e reservar de novo o mesmo horário & A nova reserva é registrada, porque o horário foi liberado. & Reserva recusada. Mensagem: "O Lab 101 já está reservado nesse horário." & \textbf{Falhou} \\ \hline
+  CT10 & RN15 & Buscar uma reserva pelo nome da disciplina & A lista mostra a reserva de Algoritmos do Prof. Danilo Rezende. & A lista ficou vazia: "Nada encontrado para essa busca." & \textbf{Falhou} \\ \hline
+  TC11 & RN01 & Reservar sem informar o professor & A reserva é recusada e aparece uma mensagem de erro. & Reserva recusada. Mensagem: "Preencha o campo Professor." & Passou \\ \hline
+  TC12 & RN02 & Reservar com nome de professor de 2 letras & A reserva é recusada e aparece uma mensagem de erro. & Reserva recusada. Mensagem: "O nome do professor deve ter de 3 a 60 letras." & Passou \\ \hline
+  TC13 & RN03 & Reservar com duração de 1,5 hora & A reserva é recusada e aparece uma mensagem de erro. & Reserva registrada. Nenhuma mensagem de erro. & \textbf{Falhou} \\ \hline
+  TC14 & RN04 & Reservar das 20:00 às 23:00 & A reserva é recusada e aparece uma mensagem de erro. & Reserva registrada. Nenhuma mensagem de erro. & \textbf{Falhou} \\ \hline
+  TC15 & RN04 & Reservar das 19:00 às 22:00 (limite) & A reserva é registrada e aparece na lista. & Reserva registrada. Nenhuma mensagem de erro. & Passou \\ \hline
+  TC16 & RN07 & Reservar o Lab 101 das 09:00 às 10:00 no dia da reserva do Prof. Danilo (08:00 às 12:00) & A reserva é recusada e aparece uma mensagem de erro. & Reserva registrada, com horário sobreposto. & \textbf{Falhou} \\ \hline
+  TC17 & RN09 & O Prof. Danilo reservar o Lab 102 das 09:00 às 10:00 no dia em que já está no Lab 101 das 08:00 às 12:00 & A reserva é recusada e aparece uma mensagem de erro. & Reserva registrada: o professor ficou em dois laboratórios ao mesmo tempo. & \textbf{Falhou} \\ \hline
+  TC18 & RN10 & Reservar para hoje & A reserva é recusada e aparece uma mensagem de erro. & Reserva registrada. Nenhuma mensagem de erro. & \textbf{Falhou} \\ \hline
+  TC19 & RN11 & Reservar para daqui a 31 dias & A reserva é recusada e aparece uma mensagem de erro. & Reserva registrada. Nenhuma mensagem de erro. & \textbf{Falhou} \\ \hline
+  TC20 & RN11 & Reservar para daqui a 30 dias (limite) & A reserva é registrada e aparece na lista. & Reserva registrada. Nenhuma mensagem de erro. & Passou \\ \hline
+  TC21 & RN12 & Reservar em um domingo & A reserva é recusada e aparece uma mensagem de erro. & Reserva registrada. Nenhuma mensagem de erro. & \textbf{Falhou} \\ \hline
+  TC22 & RN13 & Reservar no sábado das 09:00 às 12:00 (limite) & A reserva é registrada e aparece na lista. & Reserva registrada. Nenhuma mensagem de erro. & Passou \\ \hline
+  TC23 & RN14 & Conferir a ordem das reservas de um mesmo dia & As reservas do mesmo dia aparecem em ordem de horário de início. & Ordem exibida no dia 12/11/2026: 19:00, 08:00, 14:00. & \textbf{Falhou} \\ \hline
+  TC24 & RN15 & Buscar pelo professor em letras minúsculas & A lista mostra a reserva do Prof. Danilo Rezende. & A lista mostra a reserva do Prof. Danilo. & Passou \\ \hline
+  TC25 & RN16 & Conferir o painel Ocupação de amanhã com uma reserva cancelada & O Lab 201 aparece com 0 h. & O painel mostra "Lab 201: 2 h". & \textbf{Falhou} \\ \hline
+  TC26 & RN17 & Conferir o contador de registros com uma reserva cancelada & O contador mostra (3). & O contador mostra (4) com 4 reservas, sendo 1 cancelada. & \textbf{Falhou} \\ \hline
+  TC27 & RN18 & Excluir uma reserva & O sistema pede confirmação antes de excluir. & O botão mudou para "Confirmar exclusão" e nada foi excluído. & Passou \\ \hline
+\end{xltabular}
+}
+
+% ---------------------------------------------------------------------
+\section{Lista de defeitos}
+
+Cada defeito indica a regra de negócio que não foi cumprida, o teste que o revelou (os passos estão na
+planilha), o que aconteceu e o que deveria acontecer. Os defeitos D01 a D04 já tinham sido observados nas
+Aulas 1 e 2 e foram confirmados nesta execução.
+
+{\footnotesize
+\begin{xltabular}{\linewidth}{|l|l|l|Y|Y|}
+  \hline
+  \textbf{Nº} & \textbf{RN} & \textbf{Teste} & \textbf{O que aconteceu} & \textbf{O que deveria acontecer} \\ \hline
+  \endhead
+  D01 & RN07 & TC16 & A reserva do Lab 101 das 09:00 às 10:00 foi registrada, com o laboratório já ocupado das 08:00 às 12:00. & Recusar a reserva, porque o Lab 101 já está ocupado das 08:00 às 12:00. \\ \hline
+  D02 & RN08 & CT09 & Depois do cancelamento, a nova reserva foi recusada com a mensagem ``O Lab 101 já está reservado nesse horário.'' & Registrar a nova reserva, porque cancelar libera o horário. \\ \hline
+  D03 & RN15 & CT10 & A busca por Algoritmos não encontrou nada: ``Nada encontrado para essa busca.'' & Mostrar a reserva de Algoritmos. \\ \hline
+  D04 & RN16 & TC25 & O painel mostra ``Lab 201: 2 h'', contando a reserva cancelada. & Mostrar Lab 201: 0 h, sem contar a reserva cancelada. \\ \hline
+  D05 & RN03 & TC13 & A reserva de 1,5 hora foi registrada, sem mensagem de erro. & Recusar a reserva, porque a duração deve ser em horas inteiras. \\ \hline
+  D06 & RN04 & TC14 & A reserva das 20:00 às 23:00 foi registrada, sem mensagem de erro. & Recusar a reserva, porque ela terminaria às 23:00, depois de 22:00. \\ \hline
+  D07 & RN05 & CT06 & A reserva para 41 alunos foi registrada, sem mensagem de erro. & Recusar a reserva, porque o máximo é 40 alunos. \\ \hline
+  D08 & RN06 & CT07 & A reserva do Lab 202 para 31 alunos foi registrada, sem mensagem de erro. & Recusar a reserva, porque o Lab 202 tem 30 lugares. \\ \hline
+  D09 & RN09 & TC17 & A reserva foi registrada, e o Prof. Danilo ficou em dois laboratórios no mesmo horário. & Recusar a reserva, porque o professor já está em outro laboratório nesse horário. \\ \hline
+  D10 & RN10 & TC18 & A reserva para hoje foi registrada, sem mensagem de erro. & Recusar a reserva, porque é preciso reservar com 1 dia de antecedência. \\ \hline
+  D11 & RN11 & TC19 & A reserva para daqui a 31 dias foi registrada, sem mensagem de erro. & Recusar a reserva, porque o limite é de 30 dias à frente. \\ \hline
+  D12 & RN12 & TC21 & A reserva no domingo foi registrada, sem mensagem de erro. & Recusar a reserva, porque não há reservas aos domingos. \\ \hline
+  D13 & RN13 & CT08 & A reserva de sábado das 10:00 às 13:00 foi registrada, sem mensagem de erro. & Recusar a reserva, porque aos sábados as reservas terminam até 12:00. \\ \hline
+  D14 & RN14 & TC23 & As reservas do mesmo dia aparecem na ordem 19:00, 08:00, 14:00. & Mostrar as reservas do mesmo dia na ordem 08:00, 14:00 e 19:00. \\ \hline
+  D15 & RN17 & TC26 & O contador mostra (4), contando a reserva cancelada. & Mostrar (3), sem contar a reserva cancelada. \\ \hline
+\end{xltabular}
+}
+
+% ---------------------------------------------------------------------
+\section{Correções propostas}
+
+{\footnotesize
+\begin{xltabular}{\linewidth}{|l|l|Y|}
+  \hline
+  \textbf{Nº} & \textbf{RN} & \textbf{Correção proposta para a versão 2.0} \\ \hline
+  \endhead
+  D01 & RN07 & Recusar quando o início da nova reserva for antes do fim de outra e o fim for depois do início dela, no mesmo laboratório e dia, sem contar as canceladas. \\ \hline
+  D02 & RN08 & Ignorar as reservas canceladas na verificação de choque de horário. \\ \hline
+  D03 & RN15 & Incluir a disciplina nos campos procurados pela busca. \\ \hline
+  D04 & RN16 & Retirar as reservas canceladas antes de somar as horas do painel. \\ \hline
+  D05 & RN03 & Aceitar só números inteiros no campo Duração e recusar valores com fração. \\ \hline
+  D06 & RN04 & Recusar quando início + duração passar de 22:00 (hoje o sistema só recusa depois de 23:00). \\ \hline
+  D07 & RN05 & Recusar a partir de 41 alunos (hoje o sistema só recusa a partir de 42). \\ \hline
+  D08 & RN06 & Verificar a capacidade do laboratório escolhido: no máximo 30 alunos no Lab 202. \\ \hline
+  D09 & RN09 & Recusar quando o mesmo professor tiver outra reserva ativa com horário sobreposto, em qualquer laboratório. \\ \hline
+  D10 & RN10 & Aceitar só datas a partir de amanhã. \\ \hline
+  D11 & RN11 & Recusar datas depois de hoje + 30 dias. \\ \hline
+  D12 & RN12 & Recusar datas que caiam em domingo. \\ \hline
+  D13 & RN13 & Aos sábados, recusar reservas que terminem depois de 12:00. \\ \hline
+  D14 & RN14 & Ordenar a lista por data e, no mesmo dia, pelo horário de início. \\ \hline
+  D15 & RN17 & Contar só as reservas que não estão canceladas. \\ \hline
+\end{xltabular}
+}
+
+\end{document}

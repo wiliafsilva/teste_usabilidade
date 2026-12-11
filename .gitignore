@@ -1,0 +1,20 @@
+# segredos: nunca enviar
+chave/
+.streamlit/secrets.toml
+*.pem
+
+# nomes reais dos participantes (fica só no computador)
+participantes-codigos.md
+
+# gerados / temporários
+__pycache__/
+*.pyc
+node_modules/
+~$*
+*.aux
+*.log
+*.out
+*.toc
+
+# pasta criada por extensão do VS Code (não faz parte do trabalho)
+.github/

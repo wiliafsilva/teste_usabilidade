@@ -1,0 +1,313 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Reserva de laboratórios · Apresentação</title><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}@page{size:1920px 1080px;margin:0}
+body{background:#888}section{width:1920px;height:1080px;overflow:hidden;position:relative;page-break-after:always;font-family:Inter,Arial,sans-serif;color:#1E2A3A}
+aside{display:none}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:14px 24px;border-bottom:2px solid #DAD7CE}th{font-weight:600}
+ol{padding-left:56px}.seta{clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%);flex:none}</style></head><body><section id="capa" data-transition="fade" style="display:flex; flex-direction:column; justify-content:space-between; padding:128px; background:#17233a">
+  <p style="font-family:Inter, Arial, sans-serif; font-size:36px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#8db3f2">Projeto de Engenharia de Software · Caso 15</p>
+  <div style="display:flex; flex-direction:column; gap:32px">
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:112px; font-weight:700; line-height:1.05; color:#f5f4ef">Reserva de laboratórios da faculdade</h1>
+    <p style="font-family:Inter, Arial, sans-serif; font-size:44px; line-height:1.3; color:#bfcbdd">Requisitos, planejamento, desenho do sistema, testes e teste de usabilidade</p>
+  </div>
+  <div style="display:flex; flex-direction:row; align-items:end; justify-content:space-between">
+    <div style="display:flex; flex-direction:column; gap:8px">
+      <p style="font-family:Inter, Arial, sans-serif; font-size:40px; font-weight:600; color:#f5f4ef">Wilia Francisco da Silva</p>
+      <p style="font-family:Inter, Arial, sans-serif; font-size:36px; color:#bfcbdd">Laboratório de Engenharia de Software · Prof. Sérgio Santana</p>
+    </div>
+  </div>
+  <aside>O meu projeto é o Caso 15, o sistema de reserva de laboratórios da faculdade. Vou mostrar um item de cada etapa: requisitos, planejamento, desenho do sistema e testes e, no fim, o teste de usabilidade que virou o artigo.</aside>
+</section>
+
+<section id="indice" data-transition="fade" style="background:#F5F4EF;color:#1E2A3A;font-family:'Inter', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:56px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">Índice</h2>
+<div style="display:flex;gap:96px">
+<div style="flex:1;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;gap:32px;align-items:baseline"><p style="width:80px;font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:700;color:#2A63C9">01</p><p style="font-size:40px">Introdução</p></div>
+<div style="display:flex;gap:32px;align-items:baseline"><p style="width:80px;font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:700;color:#2A63C9">02</p><p style="font-size:40px">Requisitos</p></div>
+<div style="display:flex;gap:32px;align-items:baseline"><p style="width:80px;font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:700;color:#2A63C9">03</p><p style="font-size:40px">Planejamento</p></div>
+<div style="display:flex;gap:32px;align-items:baseline"><p style="width:80px;font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:700;color:#2A63C9">04</p><p style="font-size:40px">Desenho do sistema</p></div>
+<div style="display:flex;gap:32px;align-items:baseline"><p style="width:80px;font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:700;color:#2A63C9">05</p><p style="font-size:40px">Solução e dados</p></div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;gap:32px;align-items:baseline"><p style="width:80px;font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:700;color:#2A63C9">06</p><p style="font-size:40px">Casos de teste</p></div>
+<div style="display:flex;gap:32px;align-items:baseline"><p style="width:80px;font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:700;color:#2A63C9">07</p><p style="font-size:40px">Como os testes foram feitos</p></div>
+<div style="display:flex;gap:32px;align-items:baseline"><p style="width:80px;font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:700;color:#2A63C9">08</p><p style="font-size:40px">Execução e defeitos</p></div>
+<div style="display:flex;gap:32px;align-items:baseline"><p style="width:80px;font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:700;color:#2A63C9">09</p><p style="font-size:40px">Teste de usabilidade</p></div>
+<div style="display:flex;gap:32px;align-items:baseline"><p style="width:80px;font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:700;color:#2A63C9">10</p><p style="font-size:40px">Próximos passos</p></div>
+</div>
+</div>
+<aside>A apresentação segue a ordem das etapas: primeiro uma introdução do que foi feito, depois um item de cada etapa, de requisitos até a execução dos testes, e por fim o teste de usabilidade do artigo e os próximos passos.</aside>
+</section>
+
+<section id="introducao" data-transition="fade" style="background:#F5F4EF;color:#1E2A3A;font-family:'Inter', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:36px;font-weight:600;color:#2A63C9;text-transform:uppercase;letter-spacing:2px">Introdução</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.1">O que foi feito</h2>
+</div>
+<p style="font-size:40px;line-height:1.4">A faculdade já usa a versão 1.0 de um sistema de reserva de laboratórios. O projeto avaliou essa versão e planejou a versão 2.0.</p>
+<div style="display:flex;gap:16px;align-items:center">
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#FCFBF8;padding:32px;border:1px solid #DAD7CE;border-top:8px solid #2A63C9;border-radius:12px">
+<p style="font-size:36px;color:#2A63C9;font-weight:600">Etapa 1</p>
+<h3 style="font-size:44px;font-weight:600">Entender</h3>
+<p style="font-size:36px;color:#4A5568;line-height:1.3">10 requisitos e 6 histórias</p>
+</div>
+<div class="seta" style="width:48px;height:32px;background:#8DB3F2"></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#FCFBF8;padding:32px;border:1px solid #DAD7CE;border-top:8px solid #2A63C9;border-radius:12px">
+<p style="font-size:36px;color:#2A63C9;font-weight:600">Etapa 2</p>
+<h3 style="font-size:44px;font-weight:600">Planejar</h3>
+<p style="font-size:36px;color:#4A5568;line-height:1.3">14 tarefas em 4 semanas</p>
+</div>
+<div class="seta" style="width:48px;height:32px;background:#8DB3F2"></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#FCFBF8;padding:32px;border:1px solid #DAD7CE;border-top:8px solid #2A63C9;border-radius:12px">
+<p style="font-size:36px;color:#2A63C9;font-weight:600">Etapa 3</p>
+<h3 style="font-size:44px;font-weight:600">Desenhar</h3>
+<p style="font-size:36px;color:#4A5568;line-height:1.3">3 camadas e um site</p>
+</div>
+<div class="seta" style="width:48px;height:32px;background:#8DB3F2"></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#FCFBF8;padding:32px;border:1px solid #DAD7CE;border-top:8px solid #B4531A;border-radius:12px">
+<p style="font-size:36px;color:#B4531A;font-weight:600">Etapa 4</p>
+<h3 style="font-size:44px;font-weight:600">Testar</h3>
+<p style="font-size:36px;color:#4A5568;line-height:1.3">27 testes e 15 defeitos</p>
+</div>
+</div>
+<p style="font-size:40px;line-height:1.4">Em paralelo, <b>5 colegas</b> testaram o sistema em um teste de usabilidade, que é a base do artigo.</p>
+<aside>Para começar, um resumo do que foi feito. A faculdade já usa a versão 1.0 de um sistema de reserva de laboratórios, e o projeto avaliou essa versão e planejou a versão 2.0. Segui quatro etapas: entender o problema e levantar os requisitos, planejar o trabalho, desenhar o sistema e escolher a solução, e por fim testar, com 27 testes que encontraram 15 defeitos. Em paralelo, cinco colegas fizeram um teste de usabilidade com o sistema, que é a base do artigo.</aside>
+</section>
+
+<section id="requisitos" data-transition="fade" style="background:#F5F4EF;color:#1E2A3A;font-family:'Inter', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:36px;font-weight:600;color:#2A63C9;text-transform:uppercase;letter-spacing:2px">Etapa 1 · Requisitos e escopo</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.1">Pedidos por e-mail levavam dois professores ao mesmo laboratório</h2>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<h3 style="font-size:40px;font-weight:600">10 requisitos funcionais: como estão na versão 1.0</h3>
+<div style="display:flex;height:88px">
+<div style="width:166px;height:88px;background:#2A63C9;display:flex;align-items:center;justify-content:center"><p style="font-size:40px;font-weight:600;color:#F5F4EF">1</p></div>
+<div style="width:666px;height:88px;background:#8DB3F2;display:flex;align-items:center;justify-content:center"><p style="font-size:40px;font-weight:600;color:#17233A">4</p></div>
+<div style="width:832px;height:88px;background:#F4A26B;display:flex;align-items:center;justify-content:center"><p style="font-size:40px;font-weight:600;color:#17233A">5</p></div>
+</div>
+<div style="display:flex;gap:48px">
+<p style="font-size:36px"><span style="color:#2A63C9">■</span> Atende</p>
+<p style="font-size:36px"><span style="color:#8DB3F2">■</span> Atende em parte (defeitos)</p>
+<p style="font-size:36px"><span style="color:#F4A26B">■</span> Falta fazer</p>
+</div>
+</div>
+<div style="display:flex;gap:32px">
+<div style="flex:1;display:flex;gap:28px;align-items:center;background:#FCFBF8;padding:28px 32px;border:1px solid #DAD7CE;border-radius:16px">
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:96px;font-weight:700;line-height:1;color:#2A63C9">3</p>
+<div style="display:flex;flex-direction:column;gap:4px">
+<h3 style="font-size:40px;font-weight:600">requisitos não funcionais</h3>
+<p style="font-size:36px;color:#4A5568">usabilidade, desempenho e segurança</p>
+</div>
+</div>
+<div style="flex:1;display:flex;gap:28px;align-items:center;background:#FCFBF8;padding:28px 32px;border:1px solid #DAD7CE;border-radius:16px">
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:96px;font-weight:700;line-height:1;color:#2A63C9">6</p>
+<div style="display:flex;flex-direction:column;gap:4px">
+<h3 style="font-size:40px;font-weight:600">histórias de usuário</h3>
+<p style="font-size:36px;color:#4A5568">de professor e coordenação</p>
+</div>
+</div>
+</div>
+<aside>Etapa 1. O problema: a coordenação recebia os pedidos por e-mail e dois professores chegavam para o mesmo horário. Levantei 10 requisitos funcionais, o que o sistema deve fazer, e classifiquei cada um na versão 1.0: só o RF01 atende, quatro atendem em parte por causa de defeitos e cinco ainda faltam. Além deles, defini 3 requisitos não funcionais, as qualidades que o sistema deve ter, e 6 histórias de usuário, cada uma ligada a um requisito. O acesso de alunos ficou fora do escopo.</aside>
+</section>
+
+<section id="planejamento" data-transition="fade" style="background:#F5F4EF;color:#1E2A3A;font-family:'Inter', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:36px;font-weight:600;color:#2A63C9;text-transform:uppercase;letter-spacing:2px">Etapa 2 · Planejamento</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.1">14 tarefas em 4 semanas, começando pelos defeitos</h2>
+</div>
+<table style="font-size:36px;color:#1E2A3A">
+<tr style="background:#E4E8EF"><th style="width:16%">Semana</th><th style="width:62%">O que será feito</th><th style="width:22%">Tarefas</th></tr>
+<tr style="background:#FBE3D3"><td>1</td><td>Login, cópia de segurança e correção dos defeitos</td><td>T01–T03, T14</td></tr>
+<tr><td>2</td><td>Agenda em grade e ajuste para celular</td><td>T04–T07</td></tr>
+<tr><td>3</td><td>Edição de reservas e avisos por e-mail</td><td>T08–T11</td></tr>
+<tr><td>4</td><td>Testes, validação e publicação</td><td>T12–T13</td></tr>
+</table>
+<p style="font-size:36px;line-height:1.4"><b>Kanban:</b> só o RF01 está em Feito. <b>5 riscos</b> com ação, por exemplo: professores voltarem ao e-mail (R04).</p>
+<aside>Etapa 2. Quebrei as histórias em 14 tarefas e distribuí em um cronograma de 4 semanas. A primeira semana corrige os defeitos da versão 1.0 (tarefa T14), porque as funções novas dependem de uma base que funcione. O quadro Kanban tem as colunas A fazer, Fazendo e Feito. Previ 5 riscos, cada um com uma ação; por exemplo, o risco de os professores voltarem a pedir por e-mail, que é tratado mostrando as telas à coordenação antes de publicar.</aside>
+</section>
+
+<section id="desenho" data-transition="fade" style="background:#f5f4ef">
+  <div id="p36881b81c393r0-e13bbf07" style="position:absolute; top:128px; left:128px; width:1664px; height:137px; display:flex; flex-direction:column; gap:16px">
+    <p style="font-family:Inter, Arial, sans-serif; font-size:36px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#2a63c9">Etapa 3 · Desenho do sistema</p>
+    <h2 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:64px; font-weight:700; line-height:1.1; color:#1e2a3a">Três camadas e três telas</h2>
+  </div>
+  <div id="p36881b81c393r1-e13bbf07" style="position:absolute; top:290px; left:128px; width:1664px; height:662px; display:flex; flex-direction:row; gap:32px">
+    <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; flex:3; padding:12px; background:#fcfbf8; border:1px solid #dad7ce; border-radius:16px">
+      <img src="imagens/desenho-camadas.png" alt="Diagrama em três camadas: apresentação (celular ou computador), regras de negócio (servidor) e dados (banco de dados)" style="width:1180px; height:636px; object-fit:contain">
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; flex:1; padding:12px; background:#fcfbf8; border:1px solid #dad7ce; border-radius:16px">
+      <img src="imagens/desenho-tela-nova-reserva.png" alt="Esboço da tela Nova reserva no celular" style="width:380px; height:636px; object-fit:contain">
+    </div>
+  </div>
+  <aside>Etapa 3. Desenhei o sistema em três camadas: a tela no celular ou no computador do professor, o servidor com as regras de negócio e o banco de dados. Também esbocei as três telas da versão 2.0: Agenda, Nova reserva, que está à direita, e Minhas reservas. Cada tela atende a pelo menos uma história da etapa 1.</aside>
+</section>
+
+<section id="solucao" data-transition="fade" style="background:#F5F4EF;color:#1E2A3A;font-family:'Inter', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:36px;font-weight:600;color:#2A63C9;text-transform:uppercase;letter-spacing:2px">Etapa 3 · Solução e dados</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.1">Um site que abre no celular, não um aplicativo</h2>
+</div>
+<table style="font-size:36px;color:#1E2A3A">
+<tr style="background:#E4E8EF"><th style="width:28%">Critério</th><th style="width:34%">Aplicativo</th><th style="width:38%">Site (escolhido)</th></tr>
+<tr><td>Custo</td><td>Duas versões e lojas</td><td>Um código só</td></tr>
+<tr><td>Para o professor</td><td>Baixar e instalar</td><td>Abre por um link</td></tr>
+<tr><td>Manutenção</td><td>Passa pelas lojas</td><td>Vale na hora para todos</td></tr>
+<tr><td>Coordenação</td><td>Outra versão no PC</td><td>O mesmo site</td></tr>
+</table>
+<p style="font-size:36px;line-height:1.4"><b>Dados:</b> Usuário, Reserva, Laboratório e Aviso. Usuário e Aviso entram na versão 2.0.</p>
+<aside>Ainda na etapa 3, comparei um aplicativo instalado com um site que abre no celular. Escolhi o site: o problema do caso é que todos precisam ver a mesma agenda ao mesmo tempo, e o professor reserva poucas vezes por semana, então instalar um aplicativo seria uma barreira. As lojas também cobram: a Apple cobra 99 dólares por ano. Organizei as informações em quatro grupos: Usuário, Reserva, Laboratório e Aviso; Usuário e Aviso são novos na versão 2.0.</aside>
+</section>
+
+<section id="casos" data-transition="fade" style="background:#F5F4EF;color:#1E2A3A;font-family:'Inter', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:36px;font-weight:600;color:#2A63C9;text-transform:uppercase;letter-spacing:2px">Etapa 4 · Casos de teste</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.1">10 casos, com os valores limite da regra</h2>
+</div>
+<table style="font-size:36px;color:#1E2A3A">
+<tr style="background:#E4E8EF"><th style="width:34%">Regra</th><th style="width:26%">Valor</th><th style="width:20%">Esperado</th><th style="width:20%">Obtido</th></tr>
+<tr><td>Duração (RN03)</td><td>0 e 5 h</td><td>Recusar</td><td>Passou</td></tr>
+<tr><td>Duração (RN03)</td><td>1 e 4 h</td><td>Aceitar</td><td>Passou</td></tr>
+<tr><td>Alunos (RN05)</td><td>40</td><td>Aceitar</td><td>Passou</td></tr>
+<tr style="background:#FBE3D3"><td>Alunos (RN05)</td><td>41</td><td>Recusar</td><td><b>Falhou</b></td></tr>
+<tr style="background:#FBE3D3"><td>Lab 202 (RN06)</td><td>31 alunos</td><td>Recusar</td><td><b>Falhou</b></td></tr>
+<tr style="background:#FBE3D3"><td>Sábado (RN13)</td><td>Até 13:00</td><td>Recusar</td><td><b>Falhou</b></td></tr>
+</table>
+<p style="font-size:36px;color:#4A5568">5 casos devem dar certo e 5 devem dar erro.</p>
+<aside>Etapa 4. Escrevi 10 casos de teste a partir das histórias, cada um com passos, dados e resultado esperado; metade deve dar certo e metade deve dar erro. A regra do caso é de 1 a 4 horas e até 40 alunos, então testei os quatro valores limite da duração, 0, 1, 4 e 5 horas, que funcionaram, e 40 e 41 alunos: o sistema aceitou 41. Também testei o limite do Lab 202 e o horário de sábado, que falharam. Os outros dois casos, cancelar e buscar pela disciplina, também falharam.</aside>
+</section>
+
+<section id="como" data-transition="fade" style="background:#F5F4EF;color:#1E2A3A;font-family:'Inter', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:36px;font-weight:600;color:#2A63C9;text-transform:uppercase;letter-spacing:2px">Etapa 4 · Como os testes foram feitos</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.1">No navegador e por um link aos colegas</h2>
+</div>
+<div style="display:flex;gap:64px;align-items:flex-start">
+<div style="width:802px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:8px;background:#FCFBF8;padding:28px 32px;border:1px solid #DAD7CE;border-left:8px solid #2A63C9;border-radius:16px">
+<h3 style="font-size:40px;font-weight:600">Teste de usabilidade</h3>
+<p style="font-size:36px;line-height:1.35">Cada colega abriu o link do app e fez as 5 tarefas sozinho, sem ajuda.</p>
+<p style="font-size:36px;color:#4A5568">4 no celular e 1 no computador · respostas gravadas no Google Sheets</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;background:#FCFBF8;padding:28px 32px;border:1px solid #DAD7CE;border-left:8px solid #F4A26B;border-radius:16px">
+<h3 style="font-size:40px;font-weight:600">Testes funcionais</h3>
+<p style="font-size:36px;line-height:1.35">Um script abriu o sistema no navegador e preencheu a tela como um professor.</p>
+<p style="font-size:36px;color:#4A5568">27 testes · dados de exemplo restaurados antes de cada um</p>
+</div>
+</div>
+<div style="display:flex;gap:24px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+<img src="imagens/print-app-termo.png" alt="Print do app no celular: tela inicial com o termo de consentimento" style="width:250px;height:541px;object-fit:cover;object-position:top;border:1px solid #DAD7CE;border-radius:24px;background:#FFFFFF">
+<p style="font-size:36px;font-weight:600">Termo</p>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+<img src="imagens/print-app-tarefa.png" alt="Print do app no celular: cartão da tarefa 1 no topo e o sistema de reservas logo abaixo" style="width:250px;height:541px;object-fit:cover;object-position:top;border:1px solid #DAD7CE;border-radius:24px;background:#FFFFFF">
+<p style="font-size:36px;font-weight:600">Tarefa</p>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+<img src="imagens/print-app-opiniao.png" alt="Print do app no celular: lista de dificuldades para marcar depois da tarefa" style="width:250px;height:541px;object-fit:cover;object-position:top;border:1px solid #DAD7CE;border-radius:24px;background:#FFFFFF">
+<p style="font-size:36px;font-weight:600">Opinião</p>
+</div>
+</div>
+</div>
+<aside>Os testes foram feitos de dois jeitos. O teste de usabilidade foi remoto: publiquei um app na internet e mandei o link para os cinco colegas. Quatro fizeram pelo celular e um pelo computador, cada um sozinho, sem eu ajudar. O app mostra o termo, depois cada tarefa num cartão preso no topo com o sistema logo abaixo, e depois de cada tarefa pergunta o que atrapalhou. O tempo, os erros e as respostas foram gravados numa planilha do Google. Já os 27 testes funcionais foram executados por um script que abre o sistema no navegador, preenche o formulário como um professor faria e confere o que aparece na tela, sempre começando com os dados de exemplo.</aside>
+</section>
+
+<section id="execucao" data-transition="fade" style="background:#17233A;color:#F5F4EF;font-family:'Inter', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:56px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:36px;font-weight:600;color:#8DB3F2;text-transform:uppercase;letter-spacing:2px">Etapa 4 · Execução dos testes</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.1;color:#F5F4EF">27 testes executados: 15 falharam</h2>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;height:120px">
+<div style="width:739px;height:120px;background:#8DB3F2;display:flex;align-items:center;justify-content:center"><p style="font-size:48px;font-weight:700;color:#17233A">12 passaram</p></div>
+<div style="width:925px;height:120px;background:#F4A26B;display:flex;align-items:center;justify-content:center"><p style="font-size:48px;font-weight:700;color:#17233A">15 falharam</p></div>
+</div>
+<p style="font-size:36px;color:#BFCBDD">10 casos de teste e mais 17 testes para as outras regras</p>
+</div>
+<div style="display:flex;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;gap:8px">
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:96px;font-weight:700;line-height:1;color:#F4A26B">15 de 18</p>
+<p style="font-size:36px;color:#BFCBDD">regras de negócio têm um defeito</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px">
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:96px;font-weight:700;line-height:1;color:#8DB3F2">3</p>
+<p style="font-size:36px;color:#BFCBDD">funcionam: RN01, RN02 e RN18</p>
+</div>
+</div>
+<aside>Ainda na etapa 4, executei os 10 casos de teste e mais 17 testes para cobrir as outras regras da tela, sempre restaurando os dados de exemplo antes de cada um. Doze passaram e quinze falharam, e cada falha revelou um defeito diferente: das 18 regras de negócio, só três funcionam por completo — campos obrigatórios, nome do professor e confirmação ao excluir.</aside>
+</section>
+
+<section id="defeitos" data-transition="fade" style="background:#F5F4EF;color:#1E2A3A;font-family:'Inter', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:36px;font-weight:600;color:#2A63C9;text-transform:uppercase;letter-spacing:2px">Etapa 4 · Lista de defeitos</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.1">15 defeitos, em três tipos</h2>
+</div>
+<div style="display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;gap:40px;align-items:center">
+<div style="width:640px;display:flex;flex-direction:column;gap:4px">
+<h3 style="font-size:40px;font-weight:600">Aceita o que a regra proíbe</h3>
+<p style="font-size:36px;color:#4A5568">41 alunos, Lab 202 cheio, domingo, sábado após 12h</p>
+</div>
+<div style="width:800px;height:72px;background:#F4A26B;border-radius:8px"></div>
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:56px;font-weight:700">8</p>
+</div>
+<div style="display:flex;gap:40px;align-items:center">
+<div style="width:640px;display:flex;flex-direction:column;gap:4px">
+<h3 style="font-size:40px;font-weight:600">Lista, busca e contadores</h3>
+<p style="font-size:36px;color:#4A5568">Busca ignora a disciplina, contador soma canceladas</p>
+</div>
+<div style="width:400px;height:72px;background:#8DB3F2;border-radius:8px"></div>
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:56px;font-weight:700">4</p>
+</div>
+<div style="display:flex;gap:40px;align-items:center">
+<div style="width:640px;display:flex;flex-direction:column;gap:4px">
+<h3 style="font-size:40px;font-weight:600">Choque de horário</h3>
+<p style="font-size:36px;color:#4A5568">Horários sobrepostos, cancelar não libera o horário</p>
+</div>
+<div style="width:300px;height:72px;background:#2A63C9;border-radius:8px"></div>
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:56px;font-weight:700">3</p>
+</div>
+</div>
+<p style="font-size:36px;color:#4A5568">Na planilha: passos, o que aconteceu, o que deveria acontecer e a correção.</p>
+<aside>Os 15 defeitos se dividem em três tipos. Oito são regras que o sistema não verifica: ele aceita 41 alunos, 31 no Lab 202, reserva para hoje, para mais de 30 dias, no domingo e no sábado depois do meio-dia, além de 1,5 hora e término às 23h. Quatro estão na lista, na busca e nos contadores. E três são de choque de horário, que são os mais graves, porque eram justamente o problema que o sistema deveria resolver. Cada defeito está na planilha com os passos, o que aconteceu, o que deveria acontecer e a correção proposta.</aside>
+</section>
+
+<section id="usabilidade" data-transition="fade" style="background:#F5F4EF;color:#1E2A3A;font-family:'Inter', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:36px;font-weight:600;color:#2A63C9;text-transform:uppercase;letter-spacing:2px">Artigo · Teste de usabilidade com 5 colegas</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.1">Acharam fácil, mas erraram sem perceber</h2>
+</div>
+<div style="display:flex;gap:48px">
+<div style="flex:3;display:flex;flex-direction:column;gap:20px">
+<h3 style="font-size:40px;font-weight:600">Tarefas concluídas (de 5 pessoas)</h3>
+<div style="display:flex;gap:24px;align-items:center"><p style="width:260px;font-size:36px">Reservar</p><div style="width:520px;height:48px;background:#2A63C9;border-radius:6px"></div><p style="font-size:36px;font-weight:600">100%</p></div>
+<div style="display:flex;gap:24px;align-items:center"><p style="width:260px;font-size:36px">Consultar</p><div style="width:416px;height:48px;background:#2A63C9;border-radius:6px"></div><p style="font-size:36px;font-weight:600">80%</p></div>
+<div style="display:flex;gap:24px;align-items:center"><p style="width:260px;font-size:36px">Sábado</p><div style="width:8px;height:48px;background:#B4531A;border-radius:2px"></div><p style="font-size:36px;font-weight:600;color:#B4531A">0%</p></div>
+<div style="display:flex;gap:24px;align-items:center"><p style="width:260px;font-size:36px">Cancelar</p><div style="width:312px;height:48px;background:#2A63C9;border-radius:6px"></div><p style="font-size:36px;font-weight:600">60%</p></div>
+<div style="display:flex;gap:24px;align-items:center"><p style="width:260px;font-size:36px">Buscar</p><div style="width:416px;height:48px;background:#2A63C9;border-radius:6px"></div><p style="font-size:36px;font-weight:600">80%</p></div>
+</div>
+<div style="flex:2;display:flex;flex-direction:column;gap:16px;background:#FCFBF8;padding:40px;border:1px solid #DAD7CE;border-radius:16px">
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:140px;font-weight:700;line-height:1;color:#2A63C9">90,5</p>
+<h3 style="font-size:40px;font-weight:600">nota SUS média</h3>
+<p style="font-size:36px;color:#4A5568;line-height:1.35">Faixa aceitável, mas só 64% das tarefas deram certo.</p>
+</div>
+</div>
+<p style="font-size:36px;line-height:1.4">No sábado, o sistema aceitou até 13:00 sem avisar. O questionário sozinho não basta.</p>
+<aside>No artigo, o tema foi teste de usabilidade. Cinco colegas fizeram cinco tarefas no sistema, em um teste remoto, e responderam ao questionário SUS. A nota média foi 90,5, considerada aceitável, mas só 64% das tarefas foram concluídas. Na reserva de sábado, ninguém conseguiu: o sistema aceitou a reserva até 13h sem avisar, e por isso ninguém percebeu o erro. Esse é o defeito D13 visto pelo lado do usuário. Foram 8 problemas, 4 de impacto alto. A conclusão do artigo é que o questionário sozinho não basta: é preciso observar o que o usuário faz.</aside>
+</section>
+
+<section id="conclusao" data-transition="fade" style="background:#17233A;color:#F5F4EF;font-family:'Inter', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:36px;font-weight:600;color:#8DB3F2;text-transform:uppercase;letter-spacing:2px">Próximos passos</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.1;color:#F5F4EF">Versão 2.0: primeiro as regras, depois o resto</h2>
+</div>
+<ol style="font-size:40px;color:#F5F4EF;line-height:1.5">
+<li>Corrigir os 15 defeitos na semana 1 (T14)</li>
+<li>Avisar o erro na hora: sábado, capacidade e duração</li>
+<li>Botão Cancelar visível e separado de Excluir</li>
+<li>Busca por professor, disciplina e laboratório</li>
+<li>Testar de novo, com professores da faculdade</li>
+</ol>
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:64px;font-weight:700;color:#8DB3F2">Perguntas?</p>
+<aside>Para fechar: a versão 2.0 começa corrigindo os 15 defeitos, como estava planejado na semana 1. Depois vêm as melhorias que o teste de usabilidade mostrou: avisar o erro na hora, deixar o cancelamento claro e fazer a busca procurar em todos os campos. Por fim, testar de novo, agora com professores. Fico à disposição para perguntas.</aside>
+</section>
+</body></html>

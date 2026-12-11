@@ -1,0 +1,302 @@
+% =====================================================================
+% PROJETO DE ENGENHARIA DE SOFTWARE — AULA 5 (até 28/11)
+% Escrever casos de teste
+% Caso 15 · Reserva de laboratórios da faculdade
+% Arquivo gerado por ferramentas/gerar_aula5.py (os casos ficam em
+% ferramentas/casos_teste.py e o desenvolvimento vem do artigo).
+% =====================================================================
+
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{times}
+\usepackage[a4paper,top=3cm,left=3cm,right=3cm,bottom=2.5cm]{geometry}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{caption}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.3}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+
+\titleformat{\section}{\fontsize{13}{15}\bfseries}{\thesection.}{1em}{}
+\titleformat{\subsection}{\fontsize{12}{14}\bfseries}{\thesubsection.}{1em}{}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+\pagestyle{plain}
+
+\begin{center}
+  {\small\bfseries PROJETO DE ENGENHARIA DE SOFTWARE}\\[4pt]
+  {\fontsize{16}{20}\selectfont\bfseries Aula 5 · 28/11 · Escrever casos de teste}\\[6pt]
+  {\large Caso 15 · Reserva de laboratórios da faculdade}
+\end{center}
+
+\vspace{6pt}
+
+\begin{xltabular}{\linewidth}{|l|Y|}
+  \hline
+  \textbf{Professor} & Sérgio Santana \\ \hline
+  \textbf{Disciplina} & Laboratório de Engenharia de Software \\ \hline
+  \textbf{Integrante} & Wilia Francisco da Silva \\ \hline
+  \textbf{Regra para testar} & Reservas de 1 a 4 horas, para até 40 alunos \\ \hline
+\end{xltabular}
+
+% ---------------------------------------------------------------------
+\section{Casos de teste}
+
+Os 10 casos de teste foram escritos a partir das histórias de usuário da Aula 1 (H02 reservar, H03 cancelar e H05 buscar) e das regras de negócio mostradas na tela do sistema. Antes de cada caso, os dados de exemplo são restaurados. Quando o caso cadastra uma reserva, usa os dados padrão abaixo e muda só o que está na coluna Dados. Os passos detalhados de cada caso estão na planilha.
+
+\textbf{Dados padrão:} Professor: Profa. Ana Souza; Disciplina: Estrutura de Dados; Laboratório: Lab 201; Data: um dia de segunda a sexta daqui a 7 dias; Início: 10:00; Duração: 2; Alunos: 30.
+
+{\footnotesize
+\begin{xltabular}{\linewidth}{|l|l|l|>{\raggedright\arraybackslash}p{2.6cm}|Y|Y|l|}
+  \hline
+  \textbf{Nº} & \textbf{RN} & \textbf{Hist.} & \textbf{O que testar} & \textbf{Dados} & \textbf{Resultado esperado} & \textbf{Tipo} \\ \hline
+  \endhead
+  CT01 & RN03 & H02 & Reservar com duração de 1 hora & Duração: 1 & A reserva é registrada e aparece na lista. & certo \\ \hline
+  CT02 & RN03 & H02 & Reservar com duração de 4 horas & Duração: 4 & A reserva é registrada e aparece na lista. & certo \\ \hline
+  CT03 & RN03 & H02 & Reservar com duração de 0 hora & Duração: 0 & A reserva é recusada e aparece uma mensagem de erro. & erro \\ \hline
+  CT04 & RN03 & H02 & Reservar com duração de 5 horas & Duração: 5 & A reserva é recusada e aparece uma mensagem de erro. & erro \\ \hline
+  CT05 & RN05 & H02 & Reservar para 40 alunos & Alunos: 40 & A reserva é registrada e aparece na lista. & certo \\ \hline
+  CT06 & RN05 & H02 & Reservar para 41 alunos & Alunos: 41 & A reserva é recusada e aparece uma mensagem de erro. & erro \\ \hline
+  CT07 & RN06 & H02 & Reservar o Lab 202 para 31 alunos & Laboratório: Lab 202; Alunos: 31 & A reserva é recusada e aparece uma mensagem de erro. & erro \\ \hline
+  CT08 & RN13 & H02 & Reservar no sábado das 10:00 às 13:00 & Data: próximo sábado; Início: 10:00; Duração: 3 & A reserva é recusada e aparece uma mensagem de erro. & erro \\ \hline
+  CT09 & RN08 & H03 & Cancelar uma reserva e reservar de novo o mesmo horário & Laboratório: Lab 101; Data: a da reserva cancelada; Início: 08:00; Duração: 4 & A nova reserva é registrada, porque o horário foi liberado. & certo \\ \hline
+  CT10 & RN15 & H05 & Buscar uma reserva pelo nome da disciplina & Busca: Algoritmos & A lista mostra a reserva de Algoritmos do Prof. Danilo Rezende. & certo \\ \hline
+\end{xltabular}
+}
+
+Devem dar certo: CT01, CT02, CT05, CT09, CT10. Devem dar erro: CT03, CT04, CT06, CT07, CT08.
+
+% ---------------------------------------------------------------------
+\section{Valores limite}
+
+A regra do caso é \emph{reservas de 1 a 4 horas, para até 40 alunos}. Para a duração, foram testados os 4
+valores limite: 0 e 5 horas, que devem ser recusados, e 1 e 4 horas, que devem ser aceitos. Para a quantidade de
+alunos, foram testados 40, que deve ser aceito, e 41, que deve ser recusado. Também foram testados os limites de
+duas regras ligadas a essa: a capacidade do Lab 202 e o horário de sábado.
+
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{5.2cm}|Y|l|}
+  \hline
+  \textbf{Regra} & \textbf{Valores testados} & \textbf{Casos} \\ \hline
+  \endhead
+  RN03 · Duração de 1 a 4 horas & 0, 1, 4 e 5 horas & CT03, CT01, CT02 e CT04 \\ \hline
+  RN05 · Até 40 alunos & 40 e 41 alunos & CT05 e CT06 \\ \hline
+  RN06 · Lab 202 com 30 lugares & 31 alunos no Lab 202 & CT07 \\ \hline
+  RN13 · Sábado até 12:00 & Término às 13:00 no sábado & CT08 \\ \hline
+\end{xltabular}
+
+% ---------------------------------------------------------------------
+\section{Artigo: desenvolvimento}
+\setcounter{table}{0} % as tabelas do artigo voltam a ser 1, 2 e 3
+
+\subsection*{O sistema avaliado}
+
+O objeto do estudo é a versão 1.0 de um sistema de reserva de
+laboratórios de informática de uma faculdade. O sistema funciona no
+navegador, em uma única página, e é usado pelo professor para reservar
+um dos quatro laboratórios (Lab 101, Lab 102, Lab 201 e Lab 202). A
+página reúne o formulário de nova reserva, com os campos de professor,
+disciplina, laboratório, data, horário de início, duração em horas e
+quantidade de alunos; a tabela com todas as reservas, que tem um campo
+de busca e botões para cancelar ou excluir cada uma; e um painel com a
+ocupação dos laboratórios no dia seguinte.
+
+O sistema deve respeitar regras de negócio definidas para o caso, entre
+elas: cada reserva dura de 1 a 4 horas; cada laboratório recebe até 40
+alunos, exceto o Lab 202, que tem 30 lugares; aos sábados, as reservas
+vão só até 12h; e duas reservas ativas do mesmo laboratório não podem
+ocupar o mesmo horário. Essas regras são importantes para o teste
+porque o professor precisa conhecê-las para reservar corretamente.
+
+\subsection*{Planejamento do teste}
+
+O teste foi feito de forma remota e sem moderação, entre 9 e 10 de
+novembro de 2026. Para isso, foi desenvolvida uma página web que
+mostra o sistema avaliado e, ao lado dele, o roteiro do teste. Na tela
+inicial, o participante lia o termo de consentimento, que explicava o
+objetivo, a participação voluntária e o uso dos dados somente neste
+trabalho, e informava o nome, o aparelho usado e se já tinha reservado
+um laboratório antes. Em seguida, fazia cinco tarefas, uma de cada vez,
+com o texto da tarefa fixo no topo da tela. O sistema era reiniciado a
+cada sessão, para que todos começassem com as mesmas reservas.
+
+As tarefas, apresentadas na Tabela~\ref{tab:tarefas}, representam o uso
+real do sistema por um professor. A tarefa 3 foi planejada para testar
+se o sistema comunica as suas regras: o pedido (sábado, das 10h às 13h,
+35 alunos) não pode ser atendido como foi feito, porque o sábado vai só
+até 12h. Para cada tarefa, a página registrava automaticamente o tempo,
+do início até o participante clicar em ``Terminei'' ou ``Não
+consegui''; a quantidade de mensagens de erro exibidas pelo formulário;
+e as reservas existentes ao final. O tempo limite era de 5 minutos por
+tarefa. Depois de cada tarefa, o participante marcava, em uma lista,
+as dificuldades que teve e podia deixar um comentário. Ao final,
+respondia ao questionário SUS (BROOKE, 1996).
+
+\begin{table}[htb]
+\centering
+\caption{Tarefas do teste e critério de sucesso}
+\label{tab:tarefas}
+\begin{singlespace}\small
+\begin{tabularx}{\textwidth}{@{}l X X@{}}
+\hline
+\textbf{Nº} & \textbf{Tarefa} & \textbf{Critério de sucesso} \\
+\hline
+T1 & Reservar o Lab 201 na quinta-feira, das 10h às 12h, para 30 alunos & Reserva criada com esses dados \\
+T2 & Descobrir a primeira reserva do Lab 101 (dia, horário e professor) & Resposta com a reserva do Prof. Danilo, das 8h às 12h \\
+T3 & Reservar um laboratório no sábado, das 10h às 13h, para 35 alunos & Reservar até 12h, em laboratório com lugar para 35 alunos, ou explicar por que não foi possível \\
+T4 & Cancelar a reserva feita na tarefa 1 & Reserva com a situação ``Cancelada'' \\
+T5 & Encontrar, usando a busca, a aula de Banco de Dados do Prof. Sérgio Santana & Resposta com o Lab 101 e o horário das 19h \\
+\hline
+\end{tabularx}
+\end{singlespace}
+\end{table}
+
+Participaram cinco colegas do curso de Ciência da Computação, no papel
+de professores, identificados de P1 a P5: quatro usaram o celular e
+um, o computador; dois já tinham reservado um laboratório antes. Esse número segue a recomendação de Nielsen e Landauer (1993).
+
+O resultado de cada tarefa foi calculado automaticamente a partir do
+critério da Tabela~\ref{tab:tarefas}. Em três situações, esse
+resultado foi ajustado. Na tarefa 1, dois participantes
+reservaram a quinta-feira da semana seguinte; como o texto da tarefa
+dizia ``próxima quinta-feira'', o que admite as duas datas, e os demais
+dados estavam corretos, as reservas foram contadas como sucesso. Também
+foi contado como sucesso o caso de um participante que digitou 28 alunos
+em vez de 30, por se tratar de um erro de digitação. Na tarefa 2, uma
+resposta com o dia e o professor corretos, mas com o horário de término
+errado, foi considerada sucesso com erro.
+
+\subsection*{Resultados}
+
+A Tabela~\ref{tab:resultados} resume a taxa de sucesso, o tempo médio e
+a quantidade de erros de cada tarefa. No total, os participantes
+concluíram 16 das 25 tarefas (64\%). As tarefas 1, 2 e 5 tiveram as
+maiores taxas de sucesso, mas a tarefa 2 foi a mais demorada, com média
+de 143 segundos. Nenhum participante concluiu a tarefa 3: os cinco
+reservaram o sábado das 10h às 13h, e o sistema aceitou as reservas
+sem nenhum aviso. Na tarefa 4, dois participantes falharam: um excluiu
+a reserva em vez de cancelá-la, e o outro não encontrou como fazer o
+cancelamento.
+
+\begin{table}[htb]
+\centering
+\caption{Resultados por tarefa (5 participantes)}
+\label{tab:resultados}
+\begin{singlespace}\small
+\begin{tabular}{@{}lccc@{}}
+\hline
+\textbf{Tarefa} & \textbf{Sucesso} & \textbf{Tempo médio (s)} & \textbf{Erros do formulário} \\
+\hline
+T1 · Reservar o Lab 201 & 5/5 (100\%) & 84 & 1 \\
+T2 · Achar a primeira reserva & 4/5 (80\%) & 143 & 1 \\
+T3 · Reservar no sábado & 0/5 (0\%) & 95 & 4 \\
+T4 · Cancelar a reserva & 3/5 (60\%) & 26 & 0 \\
+T5 · Buscar a aula & 4/5 (80\%) & 78 & 0 \\
+\hline
+\textbf{Total} & \textbf{16/25 (64\%)} & -- & \textbf{6} \\
+\hline
+\end{tabular}
+\end{singlespace}
+\end{table}
+
+As notas do questionário SUS foram 80 (P1), 97,5 (P2), 80 (P3), 95
+(P4) e 100 (P5), com média de 90,5. Todas ficaram acima de 70, na
+faixa aceitável proposta por Bangor, Kortum e Miller (2008). Nas
+respostas dadas após cada tarefa, a opção ``Não tive dificuldade'' foi
+marcada em 22 das 25 tarefas, inclusive nas cinco tentativas da tarefa
+3, em que todos falharam.
+
+\subsection*{Análise e propostas para a versão 2.0}
+
+A partir das tarefas que falharam, das reservas registradas e dos
+comentários dos participantes, foram identificados oito problemas de
+usabilidade. A Tabela~\ref{tab:problemas} apresenta cada problema com a
+heurística de Nielsen e Molich (1990) a que ele se relaciona e o seu
+impacto na tarefa, classificado pelo caso mais grave observado.
+
+\begin{table}[htb]
+\centering
+\caption{Problemas encontrados, heurística e impacto}
+\label{tab:problemas}
+\begin{singlespace}\small
+\begin{tabularx}{\textwidth}{@{}l c X c l l@{}}
+\hline
+\textbf{Nº} & \textbf{Tarefa} & \textbf{Problema} & \textbf{Part.} & \textbf{Heurística} & \textbf{Impacto} \\
+\hline
+U01 & 3 & O sistema aceitou reserva no sábado até 13h, sem aviso & 5 & Prevenir erros & Alto \\
+U02 & 4 & Cancelar é difícil de achar e é confundido com excluir & 2 & Saídas claramente marcadas & Alto \\
+U03 & 4 & Nenhuma mensagem confirma o cancelamento & 1 & Fornecer \emph{feedback} & Baixo \\
+U04 & 2 & É difícil localizar uma reserva na tabela & 2 & Diálogo simples e natural & Alto \\
+U05 & 5 & A busca não encontra a aula e não diz em que campos procura & 2 & Fornecer \emph{feedback} & Alto \\
+U06 & 1 e 3 & Professor, disciplina e alunos são digitados à mão & 3 & Minimizar a carga de memória & Baixo \\
+U07 & 1 & O formulário pede a duração, e não a hora de término & 1 & Falar a língua do usuário & Baixo \\
+U08 & Todas & Botões e letras pequenos no celular & 1 & Diálogo simples e natural & Baixo \\
+\hline
+\end{tabularx}
+\end{singlespace}
+\end{table}
+
+O resultado mais importante é a diferença entre o desempenho e a
+percepção dos participantes. A nota SUS média de 90,5 indica um sistema
+bem avaliado, mas apenas 64\% das tarefas foram concluídas, e a tarefa
+3 falhou para todos sem que ninguém percebesse. Isso acontece porque o
+SUS mede a percepção de quem usa o sistema (BROOKE, 1996): como o
+sistema aceitou a reserva inválida sem nenhum aviso, os participantes
+saíram da tarefa achando que tinham conseguido. Esse caso mostra que o
+questionário, sozinho, não basta para avaliar a usabilidade; ele
+precisa ser combinado com a observação do que o usuário de fato faz.
+
+Os problemas de impacto alto devem ser corrigidos primeiro. Para o U01,
+propõe-se que, aos sábados, o campo de horário só permita escolher um
+término até 12h e que a regra apareça junto do campo, em vez de o
+sistema aceitar a reserva. Para o U02, a versão 2.0 deve ter um botão
+``Cancelar reserva'' visível em cada linha, separado de ``Excluir'', e
+a exclusão deve pedir confirmação. Para o U04, a tabela deve ter
+filtros por laboratório e por dia e aparecer antes do formulário,
+já que a consulta foi a tarefa mais demorada. Para o U05, a busca deve
+procurar em todos os campos, informar isso no próprio campo
+(``Buscar por professor, disciplina ou laboratório'') e mostrar uma
+mensagem quando não encontrar nada. Esse problema confirma, do ponto de
+vista do usuário, um defeito já registrado no projeto: a busca não
+considera a disciplina.
+
+Os problemas de impacto baixo também têm propostas simples. Para o
+U03, o sistema deve mostrar a mensagem ``Reserva cancelada'', com a
+opção de desfazer. Para o U06, os campos de professor e disciplina
+podem virar listas de seleção, e a quantidade de alunos pode ser
+escolhida por faixa, com a capacidade aparecendo ao lado do nome de cada
+laboratório. Isso evita erros de digitação, como os 28 alunos
+digitados no lugar de 30, e nomes fora do padrão, como ``Profa. Ana
+Souza'', ``Ana Souza'' e ``ana'', registrados para a mesma professora.
+Para o U07, o formulário deve mostrar a hora de término calculada a
+partir da duração. Para o U08, os botões devem ser maiores e, no
+celular, a tabela pode ser substituída por uma lista de cartões.
+
+Por fim, a distribuição dos problemas está de acordo com o modelo de
+Nielsen e Landauer (1993): apenas um problema (U01) apareceu para todos
+os participantes, enquanto três (U03, U07 e U08) foram revelados por
+um único participante. Isso reforça que cada pessoa encontra só uma
+parte dos problemas: um teste com apenas um participante teria deixado
+de fora boa parte da lista.
+
+\subsection*{Referências citadas no desenvolvimento}
+
+{\small
+BANGOR, A.; KORTUM, P. T.; MILLER, J. T. An empirical evaluation of the System Usability Scale. \emph{International Journal of Human-Computer Interaction}, v. 24, n. 6, p. 574--594, 2008. DOI: 10.1080/10447310802205776.
+
+BROOKE, J. SUS: a ``quick and dirty'' usability scale. In: JORDAN, P. W. et al. (Ed.). \emph{Usability Evaluation in Industry}. London: Taylor \& Francis, 1996. p. 189--194.
+
+NIELSEN, J.; LANDAUER, T. K. A mathematical model of the finding of usability problems. In: \emph{Proceedings of the INTERCHI'93 Conference on Human Factors in Computing Systems}. Amsterdam: ACM, 1993. p. 206--213. DOI: 10.1145/169059.169166.
+
+NIELSEN, J.; MOLICH, R. Heuristic evaluation of user interfaces. In: \emph{Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI'90)}. Seattle: ACM, 1990. p. 249--256. DOI: 10.1145/97243.97281.
+}
+
+\end{document}

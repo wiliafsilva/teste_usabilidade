@@ -168,8 +168,7 @@ Regras ainda não testadas: RN01 a RN06, RN09 a RN14, RN17 e RN18.
   - Imprimir: roteiro ×1, termo ×5, cartões ×1 jogo, ficha ×5, SUS ×5
 - [x] **Mudança de formato (09/11):** o teste passa a ser **remoto, sem moderação**, pelo app `app-teste-usabilidade/` (Streamlit + Google Sheets). Sessões simuladas por IA foram descartadas e apagadas; não entram no artigo.
 - [ ] Testar o app no computador (`streamlit run app.py`) e conferir o sistema embutido
-- [x] Criar a planilha do Google e a conta de serviço; publicar no Streamlit Cloud (09/11): https://testedeuso.streamlit.app/ (repositório privado `wiliafsilva/teste_usabilidade`)
-- [ ] Deixar o app aberto para quem não tem conta (Settings → Sharing → público) e fazer uma sessão de teste no link publicado; depois apagar essa linha da planilha
+- [ ] Criar a planilha do Google e a conta de serviço; publicar no Streamlit Cloud (passo a passo no README do app)
 - [ ] Enviar o link com um código (P1 a P5) para cada colega
 - [ ] **Aplicar o teste com os 5 colegas**
 - [ ] Exportar pelo painel (`?admin=1`) para a planilha do kit e decidir os casos "Revisar"; organizar os resultados: taxa de sucesso, tempo médio, nota SUS (individual e média) e lista de problemas
@@ -231,4 +230,107 @@ Pasta: `Artigo/entrega/entrega-30-11-26/`
 - Kit do teste de usabilidade criado (aparelho: celular), com PDF, Word e planilha; as 46 conferências das fórmulas da planilha bateram.
 - O teste de usabilidade passa a ser remoto: app Streamlit (`app-teste-usabilidade/`) com o sistema embutido, avaliação automática das tarefas, SUS e gravação no Google Sheets; 56 verificações automáticas passaram.
 - Para o artigo: descrever o teste como remoto e sem moderação (comentários escritos em vez de pensar em voz alta) e citar isso nas limitações.
-- Código enviado ao GitHub (repositório privado; chave e `secrets.toml` não foram junto) e app publicado no Streamlit Cloud: https://testedeuso.streamlit.app/. Para o deploy foi preciso autorizar o Streamlit a ver repositórios privados e usar `/` no caminho do arquivo (`app-teste-usabilidade/app.py`).
+
+### 10/11/2026
+- App publicado e em uso: **3 de 5 sessões reais recebidas** (sessão excluída, P1 e P2), todas completas, com 49 colunas.
+- Prévia: SUS de 25, 80 e 97,5 (média 67,5, "Marginal"). Sucessos: T1 2/3, T2 3/3, T3 0/3, T4 2/3, T5 1/3 (mais 1 "Revisar").
+- Casos a decidir na análise:
+  - T5 da sessão excluída: respondeu só "Lab 101", ficou como "Revisar";
+  - tempo da T3 da sessão excluída foi de 1.915 s, um ponto fora da curva (provavelmente pausou);
+  - T1 do P1: 28 alunos em vez de 30.
+- Contexto completo da conversa salvo em `contexto.md`.
+- **Sessão excluída invalidada (motivo: tempo).** Ele ficou 1.915 s (32 min) na T3, acima do limite de 5 min, com a tela parada, fora do roteiro.
+  - A linha foi movida da aba `Sessoes` para a aba `Invalidos` da planilha do Google, com a coluna `motivo_exclusao`.
+  - Sessões válidas: 2 (P1 e P2). Faltam 3. Citar a exclusão e o critério no artigo.
+  - Análise só depois de mais respostas, a pedido da aluna.
+- **Decisão sobre a T1 do P1: conta como Sucesso.** Ele digitou 28 alunos em vez de 30, um erro de digitação. Os dados brutos da planilha continuam como estão (o app marcou "Falha"); a decisão é aplicada na análise e citada no artigo como "sucesso com erro".
+- **Proposta de melhoria (v2.0) para levar ao artigo:** em vez de digitar o número de alunos, o professor **escolhe a capacidade** desejada (por exemplo, até 20, até 30 ou até 40), e o sistema mostra só os laboratórios que cabem.
+  - Heurísticas de Nielsen ligadas: prevenção de erros; reconhecer em vez de lembrar.
+  - Combina com outros comentários dos participantes: escolher a hora final e um seletor de disciplinas em vez de digitar.
+  - Complemento: na lista de laboratórios, mostrar a capacidade junto do nome (ex.: "Lab 101 · 40 lugares", "Lab 202 · 30 lugares"), para o professor escolher sabendo quantos cabem. Heurística de Nielsen: visibilidade do estado do sistema / reconhecer em vez de lembrar.
+
+### 10/11/2026 (noite) · 5 sessões válidas recebidas
+- **Válidos:** P1, P2, P3, P4 e P5.
+  - Aparelho: 4 no celular, 1 no computador. Já tinham reservado laboratório antes: 2.
+  - A sessão excluída continua na aba `Invalidos`.
+- A coluna `data_hora` está em UTC: subtrair 3 h para ter o horário de Brasília.
+- **Decisões sobre os resultados:** a planilha do Google fica com o resultado original do app; as decisões entram só na análise, cada uma com nota.
+  - T1 do P1 → **Sucesso**: digitou 28 alunos em vez de 30, erro de digitação.
+  - T1 do P3 e do P4 → **Sucesso**: reservaram 19/11 em vez de 12/11.
+    - O texto "próxima quinta-feira" admite as duas datas e os demais dados estão corretos.
+    - Citar essa ambiguidade do roteiro nas limitações.
+  - T2 do P3 → **Sucesso com erro**: respondeu 8h às 10h, mas o certo é 8h às 12h.
+  - T2 do P4 → **Falha**: conferido pela aluna, o primeiro da tabela é o Prof. Danilo (11/11, 8h às 12h), e ele respondeu a reserva do Prof. Sérgio.
+- **Números finais (5 participantes, com as decisões acima):**
+  - Sucesso por tarefa: T1 5/5 · T2 4/5 · T3 0/5 · T4 3/5 · T5 4/5. Total 16/25 (64%).
+  - Tempo médio por tarefa: T1 84 s · T2 143 s · T3 95 s · T4 26 s · T5 78 s.
+  - Erros de formulário: 6 (4 deles na T3).
+  - SUS: 80 · 97,5 · 80 · 95 · 100. Média 90,5; todos na faixa Aceitável.
+  - "Não tive dificuldade" foi marcado em 22 das 25 tarefas, inclusive nas 5 falhas da T3.
+- **Planilha do kit preenchida:** `Artigo/teste-usabilidade/colegas/Planilha do teste de usabilidade - resultados.xlsx`.
+  - Abas SUS e Tarefas preenchidas, com as decisões anotadas nas células.
+  - 26 conferências das fórmulas bateram com os números acima.
+  - A aba Problemas fica para o próximo passo (classificação).
+  - Códigos P1 a P5, pela ordem de participação (P1 usou o computador). A lista que liga código e nome fica só no computador da aluna, em `participantes-codigos.md`, fora do git.
+- **Problemas classificados e aprovados pela aluna (aba Problemas):**
+  - 8 problemas: U01 a U08. Critério de impacto: o pior caso entre os participantes.
+  - **Impacto alto (4):**
+    - U01: sábado até 13h aceito (5/5), Prevenir erros, possível defeito RN13 a confirmar na aula 6;
+    - U02: cancelar difícil de achar e confundido com excluir, Saídas claramente marcadas;
+    - U04: achar uma reserva na tabela, Diálogo simples e natural;
+    - U05: busca, Fornecer feedback, D03.
+  - **Impacto baixo (4):**
+    - U03: sem confirmação de cancelamento;
+    - U06: campos digitados à mão (proposta da aluna: listas, faixa de alunos e capacidade junto do laboratório);
+    - U07: duração em vez de hora de término;
+    - U08: botões e letra pequenos no celular.
+  - Fora da lista: a ambiguidade de "próxima quinta-feira" vai para as limitações; o contraste entre o SUS alto e as falhas é um ponto da análise.
+  - 30 conferências das fórmulas bateram.
+- Próximo passo: escrever o desenvolvimento do artigo (3.1 a 3.4).
+- **Limpeza da pasta `Artigo/teste-usabilidade/`:**
+  - Apagados, depois de conferir que eram cópias idênticas:
+    - `laboratorio-de-sistemas (3).html` (o original fica em `Artigo/laboratório/`);
+    - `Planilha do teste de usabilidade.xlsx` em branco (o modelo fica em `app-teste-usabilidade/modelo_planilha.xlsx` e pode ser recriado com `ferramentas/planilha_teste.py`).
+  - O kit (.tex, .pdf e .docx) foi mantido: tem as tarefas e o gabarito para a seção 3.2.
+- **Desenvolvimento do artigo escrito (3.1 a 3.4)** direto no `artigo-teste-usabilidade.tex`, com os dados reais.
+  - 3 tabelas: tarefas e critério de sucesso; resultados por tarefa; problemas com heurística e impacto.
+  - Ponto central: SUS de 90,5 × 64% de sucesso (o sistema não avisa os erros).
+  - O artigo está com 9 páginas. Faltam: considerações, resumo, abstract e declaração de IA (o limite é 10 páginas, então manter o texto enxuto).
+  - Para a entrega da aula 5: levar a seção 3 do artigo para a pasta da entrega, junto com os 10 casos de teste.
+- Artigo: retirado o parágrafo final da introdução que descrevia a organização das seções (pedido da aluna, redundante); "a autora desenvolveu" virou "foi desenvolvida". A introdução do artigo agora difere da entregue na aula 3 só nesse parágrafo.
+- **Correção sobre a sessão excluída (aba `Invalidos`):** segundo a aluna, a sessão foi um teste dela própria, para conferir se as telas funcionavam até o fim, e não um participante.
+  - Saiu do artigo a frase sobre a sessão excluída; o artigo agora diz "participaram cinco colegas".
+  - A sessão continua fora da análise.
+
+### 11/11/2026
+- Artigo revisado pela aluna até a seção 3. Ajustes:
+  - saiu a frase sobre a sessão excluída;
+  - saiu "revisado pela autora".
+- **Escritas as partes que faltavam:** considerações finais (resposta à pergunta, achado principal, limitações e trabalhos futuros), declaração de uso de IA, resumo e abstract.
+  - Não restam marcas [PENDENTE].
+  - O artigo tem **10 páginas** (o limite). Não acrescentar texto sem cortar outro.
+- Falta: a aluna ler essas partes novas; revisão final do português; aulas 5 (10 casos de teste) e 6 (executar os testes, defeitos e apresentação).
+
+### 11/11/2026 (tarde) · Aulas 5 e 6 prontas
+- **Aula 5** (`Artigo/entrega/entrega-28-11-26/`, nome "Aula 5 · 28-11 · Escrever casos de teste"; mudar a data se a aula for em outro dia):
+  - planilha `.xlsx` com 10 casos de teste (CT01 a CT10), com passos, dados, resultado esperado, tipo e valor limite; 5 devem dar certo e 5 devem dar erro;
+  - valores limite: duração 0, 1, 4 e 5 h; alunos 40 e 41; Lab 202 com 31; sábado até 13:00;
+  - `.tex`, `.pdf` e `.docx` com os casos, os valores limite e o desenvolvimento do artigo (copiado da seção 3).
+  - Gerado por `bash ferramentas/compilar.sh 5` (casos em `ferramentas/casos_teste.py`).
+- **Aula 6** (`Artigo/entrega/entrega-30-11-26/`):
+  - 27 testes executados em 11/11/2026: os 10 casos e mais 17 complementares (TC11 a TC27), cobrindo RN01 a RN18;
+  - a execução foi pela interface do sistema, com o script `ferramentas/executar_testes.js` (Node + jsdom), que preenche o formulário e clica nos botões; resultado em `ferramentas/resultado_testes.json`;
+  - **12 passaram e 15 falharam → 15 defeitos (D01 a D15)**, um por regra. Funcionam só RN01, RN02 e RN18;
+  - D01 a D04 foram confirmados; os novos são D05 RN03 (1,5 h) · D06 RN04 (até 23h) · D07 RN05 (41 alunos) · D08 RN06 (Lab 202) · D09 RN09 · D10 RN10 · D11 RN11 · D12 RN12 · D13 RN13 · D14 RN14 · D15 RN17;
+  - planilha `.xlsx` (resultado dos testes e defeitos), `.tex`, `.pdf` e `.docx` com o resultado, os defeitos e as correções. Gerados por `bash ferramentas/compilar.sh 6`.
+- **Apresentação de 5 min** (10 slides, um item de cada aula mais o teste de usabilidade e a conclusão, com notas do apresentador): deck no claude.ai, https://claude.ai/artifact/RKzbsuWkiRJG3jMiRmfwrp (privado; baixar em PPTX ou PDF para entregar).
+- Planilha de resultados do teste de usabilidade: U01 agora aponta para o D13 (confirmado).
+- Falta: a aluna conferir as entregas; decidir a declaração de IA; copiar o PDF final do artigo para a pasta da aula 6 no dia da entrega.
+- **Apresentação revisada** a pedido da aluna:
+  - nenhum texto com menos de 18 pt (36 px no slide);
+  - gráficos e tabelas: barra dos 10 RF (requisitos), tabela do cronograma, tabela app × site, tabela dos valores limite, barra 12 × 15 testes, gráfico dos defeitos por tipo (8 regras não verificadas, 4 de lista/busca/contadores, 3 de choque de horário) e gráfico de sucesso por tarefa com o SUS.
+  - **Regra para slides: fonte mínima de 18 pt.**
+- Apresentação: entraram os slides **Índice** (9 partes, com a aula de cada uma) e **Introdução** ("O que foi feito": Entender → Planejar → Desenhar → Testar, mais o teste de usabilidade do artigo), logo depois da capa. Agora são 12 slides.
+- Slides: novo slide "Como os testes foram feitos" (Etapa 4, entre Casos de teste e Execução). Mostra o teste de usabilidade remoto pelo link do app (4 no celular, 1 no computador, respostas no Google Sheets) e os 27 testes funcionais por script no navegador, com 3 prints reais do app no celular (termo, tarefa com o sistema, opinião). Índice passou a ter 10 itens.
+- Apresentação salva também no projeto: `Artigo/entrega/entrega-30-11-26/apresentacao/` (PDF com os 13 slides, `apresentacao.html` para abrir no navegador, os slides em HTML, `deck.json` e as imagens: desenho e prints do app).
+- Artigo (16/11): a pedido do professor, entrou na seção 3.2 (Planejamento do teste) um parágrafo com as ferramentas do teste: Python + Streamlit, Streamlit Community Cloud, Google Sheets (gspread) e planilha Excel com fórmulas. O PDF continua com 10 páginas.
